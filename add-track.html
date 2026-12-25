@@ -4,25 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add Track • Aether</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-
     :root {
-      --bg: #0a0f1c;
-      --card: #111827;
-      --border: #1f2937;
-      --accent: #6366f1;
+      --color-primary: #1E1B4B;
+      --color-secondary: #4338CA;
+      --color-accent: #22C55E;
+      --color-on-accent: #0F172A;
+      --color-background: #0F0F23;
+      --color-foreground: #F8FAFC;
+      --color-card: #1B1B30;
+      --color-muted: #27273B;
+      --color-muted-foreground: #94A3B8;
+      --color-border: #312E81;
+      --color-ring: #FFFFFF;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Inter', system_ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: #e2e8f0;
+      font-family: Inter, sans-serif;
+      background: var(--color-background);
+      color: var(--color-foreground);
       padding: 40px 20px;
-      line-height: 1.5;
+      line-height: 1.6;
     }
 
     .container {
@@ -31,20 +39,21 @@
     }
 
     h1 {
-      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-family: Inter, sans-serif;
       font-size: 32px;
       font-weight: 700;
+      letter-spacing: -0.03em;
       margin: 0 0 8px;
     }
 
     .subtitle {
-      color: #64748b;
+      color: var(--color-muted-foreground);
       margin-bottom: 32px;
     }
 
     .card {
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
       border-radius: 16px;
       padding: 28px;
     }
@@ -57,19 +66,28 @@
       display: block;
       font-size: 13px;
       font-weight: 600;
-      color: #94a3b8;
+      color: var(--color-muted-foreground);
       margin-bottom: 6px;
     }
 
     input[type="text"],
-    input[type="number"] {
+    input[type="number"],
+    select {
       width: 100%;
-      background: #0a0f1c;
-      border: 1px solid #1f2937;
-      color: #e2e8f0;
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      color: var(--color-foreground);
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 15px;
+      font-family: inherit;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
     }
 
     .file-input-wrapper {
@@ -83,35 +101,41 @@
     }
 
     button {
-      background: #6366f1;
-      color: white;
+      background: var(--color-secondary);
+      color: #FFFFFF;
       border: none;
       padding: 12px 20px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 15px;
+      font-family: inherit;
       cursor: pointer;
+      transition: background 200ms ease, transform 200ms ease;
     }
 
     button:hover {
-      background: #5558e0;
+      background: #4f46e5;
     }
 
     .btn-secondary {
       background: transparent;
-      border: 1px solid #334155;
-      color: #e2e8f0;
+      border: 1px solid var(--color-border);
+      color: var(--color-foreground);
+    }
+
+    .btn-secondary:hover {
+      background: var(--color-muted);
     }
 
     .section {
       margin-top: 28px;
       padding-top: 20px;
-      border-top: 1px solid #1f2937;
+      border-top: 1px solid var(--color-border);
     }
 
     .help {
       font-size: 12px;
-      color: #64748b;
+      color: var(--color-muted-foreground);
       margin-top: 4px;
     }
 
@@ -125,9 +149,19 @@
       flex: 1;
       padding: 16px;
       font-size: 17px;
-      background: white;
-      color: #0a0f1c;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
       font-weight: 700;
+    }
+
+    .big-button:hover {
+      background: #16a34a;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -137,7 +171,7 @@
     <p class="subtitle">Simple. Fill the form → Download updated tracks.json</p>
 
     <div style="margin-bottom: 20px; display: flex; gap: 8px;">
-      <button type="button" id="mode-add-btn" class="btn" style="background:#6366f1; color:white;">Add New Track</button>
+      <button type="button" id="mode-add-btn" class="btn">Add New Track</button>
       <button type="button" id="mode-edit-btn" class="btn-secondary">Edit Existing Track</button>
     </div>
 
@@ -269,7 +303,7 @@
           existingTracks = Array.isArray(data) ? data : (data.tracks || []);
           document.getElementById('tracks-status').textContent = 
             `Loaded ${existingTracks.length} existing tracks. Ready to add new one.`;
-          document.getElementById('tracks-status').style.color = '#4ade80';
+          document.getElementById('tracks-status').style.color = '#22C55E';
 
           // If we're in edit mode, refresh the dropdown
           if (isEditMode) {

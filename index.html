@@ -4,380 +4,678 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aether • Premium AI Music</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta name="description" content="Premium AI-generated music with instant commercial licenses. Preview tracks and license them in seconds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-
     :root {
-      --bg: #0a0f1c;
-      --card: #111827;
-      --border: #1f2937;
-      --accent: #6366f1;
+      --color-primary: #1E1B4B;
+      --color-on-primary: #FFFFFF;
+      --color-secondary: #4338CA;
+      --color-on-secondary: #FFFFFF;
+      --color-accent: #22C55E;
+      --color-on-accent: #0F172A;
+      --color-background: #0F0F23;
+      --color-foreground: #F8FAFC;
+      --color-card: #1B1B30;
+      --color-card-foreground: #F8FAFC;
+      --color-muted: #27273B;
+      --color-muted-foreground: #94A3B8;
+      --color-border: #312E81;
+      --color-destructive: #EF4444;
+      --color-on-destructive: #000000;
+      --color-ring: #FFFFFF;
+      --font-heading: Inter, sans-serif;
+      --font-body: Inter, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 12px 32px rgba(8, 8, 24, 0.35);
+      --transition: 200ms ease;
+      --nav-h: 72px;
+      --player-h: 84px;
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: 'Inter', system_ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: #e2e8f0;
-      line-height: 1.5;
+      font-family: var(--font-body);
+      background:
+        radial-gradient(1200px 500px at 50% -120px, rgba(67, 56, 202, 0.22), transparent 60%),
+        var(--color-background);
+      color: var(--color-foreground);
+      line-height: 1.6;
+      min-height: 100vh;
     }
 
-    .font-display {
-      font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
-      font-weight: 600;
+    body.player-open { padding-bottom: calc(var(--player-h) + 28px); }
+
+    img { max-width: 100%; }
+
+    a, button, input, select, label, .mood-chip, .card-cover, .license-option, .filter-option {
+      cursor: pointer;
     }
+
+    input[type="text"], input[type="search"], input[type="number"] { cursor: text; }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      z-index: 1000;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
 
     .container {
-      max-width: 1480px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 24px;
     }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .icon-lg { width: 22px; height: 22px; }
+    .icon-xl { width: 28px; height: 28px; }
 
     /* Navbar */
     nav {
-      background: #0a0f1c;
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
+      background: rgba(15, 15, 35, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--color-border);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      gap: 20px;
+      min-height: var(--nav-h);
     }
 
     .logo {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 24px;
+      font-family: var(--font-heading);
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -1px;
+      letter-spacing: -0.04em;
+      color: var(--color-foreground);
+      text-decoration: none;
     }
 
-    .logo-dot {
-      width: 36px;
-      height: 36px;
-      background: linear-gradient(135deg, #6366f1, #a855f7);
+    .logo-mark {
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
+      background: linear-gradient(145deg, var(--color-secondary), var(--color-primary));
       display: flex;
       align-items: center;
       justify-content: center;
-      color: white;
-      font-size: 22px;
+      color: var(--color-on-secondary);
+      box-shadow: 0 0 18px rgba(67, 56, 202, 0.35);
     }
 
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 8px;
     }
 
     .nav-links a {
-      color: #94a3b8;
+      color: var(--color-muted-foreground);
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: color var(--transition), background var(--transition);
     }
 
-    .nav-links a:hover, .nav-links a.active {
-      color: white;
-    }
-
+    .nav-links a:hover,
     .nav-links a.active {
-      position: relative;
-    }
-    .nav-links a.active:after {
-      content: '';
-      position: absolute;
-      bottom: -6px;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(to right, #6366f1, #a855f7);
+      color: var(--color-foreground);
+      background: var(--color-muted);
     }
 
     .search-bar {
-      background: #111827;
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      padding: 8px 16px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      width: 320px;
+      width: min(320px, 100%);
+      color: var(--color-muted-foreground);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-bar:focus-within {
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.28);
     }
     .search-bar input {
       background: transparent;
       border: none;
       outline: none;
-      color: #e2e8f0;
+      color: var(--color-foreground);
+      font: inherit;
       font-size: 14px;
       flex: 1;
       margin-left: 10px;
+      min-width: 0;
     }
+    .search-bar input::placeholder { color: var(--color-muted-foreground); }
 
     /* Hero */
     .hero {
-      padding: 48px 0 40px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero h1 {
-      font-size: 52px;
-      line-height: 1.05;
-      font-weight: 700;
-      letter-spacing: -2.5px;
-      margin: 0 0 16px;
-    }
-    .hero p {
-      font-size: 17px;
-      color: #94a3b8;
-      max-width: 420px;
-      margin: 0 0 28px;
+      padding: 72px 0 56px;
+      text-align: center;
     }
 
-    .btn-primary {
-      background: white;
-      color: #0a0f1c;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: var(--color-muted);
+      border: 1px solid var(--color-border);
+      color: var(--color-muted-foreground);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
     }
-    .btn-primary:hover { background: #f1f5f9; }
 
-    .btn-secondary {
-      background: transparent;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 12px 24px;
-      border-radius: 14px;
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      margin: 0 auto 18px;
+      max-width: 14ch;
+      text-shadow: 0 0 18px rgba(248, 250, 252, 0.08);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--color-muted-foreground);
+      max-width: 560px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 36px;
+    }
+
+    .hero-stat {
+      min-width: 120px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .hero-stat span {
+      color: var(--color-muted-foreground);
+      font-size: 13px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-accent,
+    .btn-ghost {
+      border: none;
+      border-radius: 12px;
+      font: inherit;
       font-weight: 600;
       font-size: 14px;
-      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      text-decoration: none;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
     }
-    .btn-secondary:hover { background: #111827; }
 
-    /* Layout */
+    .btn-primary,
+    .btn-accent {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+    .btn-primary:hover,
+    .btn-accent:hover {
+      background: #16a34a;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.22);
+    }
+    .btn-primary:active,
+    .btn-accent:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: var(--color-secondary);
+      color: var(--color-on-secondary);
+    }
+    .btn-secondary:hover { background: #4f46e5; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-foreground);
+      border: 1px solid var(--color-border);
+    }
+    .btn-ghost:hover { background: var(--color-muted); }
+
+    /* Sections */
+    .section {
+      padding: 28px 0 56px;
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    #catalog, #features, #licenses, #use-cases, #top {
+      scroll-margin-top: calc(var(--nav-h) + 12px);
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      color: var(--color-accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .section-head h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--color-muted-foreground);
+      max-width: 560px;
+    }
+
+    .feature-grid,
+    .usecase-grid,
+    .license-preview-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .feature-grid { grid-template-columns: repeat(3, 1fr); }
+    .usecase-grid { grid-template-columns: repeat(4, 1fr); }
+    .license-preview-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .feature-card,
+    .usecase-card,
+    .license-preview-card,
+    .cta-band {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-icon,
+    .usecase-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3,
+    .usecase-card h3,
+    .license-preview-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .feature-card p,
+    .usecase-card p,
+    .license-preview-card p {
+      margin: 0;
+      color: var(--color-muted-foreground);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .license-preview-card .price {
+      color: var(--color-accent);
+      font-weight: 700;
+      font-size: 22px;
+      margin: 12px 0 8px;
+    }
+
+    .cta-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background:
+        linear-gradient(135deg, rgba(67, 56, 202, 0.28), rgba(27, 27, 48, 0.9)),
+        var(--color-card);
+    }
+    .cta-band h2 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.03em; }
+    .cta-band p { margin: 0; color: var(--color-muted-foreground); }
+
+    /* Catalog */
     .main-layout {
       display: flex;
-      gap: 40px;
-      padding: 40px 0 80px;
+      gap: 32px;
+      padding: 8px 0 40px;
     }
 
     .sidebar {
       width: 240px;
       flex-shrink: 0;
-      overflow: hidden;
     }
+
+    .sidebar-panel {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      position: sticky;
+      top: calc(var(--nav-h) + 16px);
+    }
+
     .sidebar-title {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1px;
-      color: #64748b;
+      letter-spacing: 0.12em;
+      color: var(--color-muted-foreground);
       text-transform: uppercase;
       margin-bottom: 12px;
-      padding-left: 4px;
-    }
-
-    .sidebar > div {
-      max-width: 100%;
-      overflow: hidden;
     }
 
     .filter-option {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 4px;
+      gap: 10px;
+      padding: 8px 6px;
       font-size: 14px;
-      cursor: pointer;
+      color: var(--color-foreground);
+      border-radius: 8px;
+      transition: background var(--transition);
     }
+    .filter-option:hover { background: var(--color-muted); }
+    .filter-option input {
+      accent-color: var(--color-accent);
+      width: 16px;
+      height: 16px;
+    }
+
     .mood-chip {
-      display: inline-block;
-      padding: 6px 14px;
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      background: var(--color-muted);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font: inherit;
       font-size: 13px;
-      margin: 3px;
-      cursor: pointer;
-      max-width: 100%;
-      flex-shrink: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--color-foreground);
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
     }
+    .mood-chip:hover { border-color: var(--color-secondary); }
     .mood-chip.active {
-      background: #6366f1;
-      border-color: #6366f1;
-      color: white;
+      background: var(--color-secondary);
+      border-color: var(--color-secondary);
+      color: var(--color-on-secondary);
     }
 
     #filter-moods {
-      max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .results-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       margin-bottom: 20px;
     }
     .results-count {
       font-size: 20px;
       font-weight: 600;
+      letter-spacing: -0.02em;
     }
     .controls {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
-    .controls input, .controls select {
-      background: #111827;
-      border: 1px solid #1f2937;
-      color: #e2e8f0;
-      padding: 8px 14px;
-      border-radius: 10px;
+    .controls input,
+    .controls select {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      color: var(--color-foreground);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font: inherit;
       font-size: 13px;
       outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
     }
     .controls input { width: 260px; }
+    .controls input:focus,
+    .controls select:focus {
+      border-color: var(--color-secondary);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.28);
+    }
 
-    /* Music Cards - Now with covers */
     .music-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
     }
 
     .music-card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 16px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.2s ease;
-    }
-
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-actions {
-      margin-top: auto;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
     .music-card:hover {
-      border-color: #334155;
-      transform: translateY(-2px);
+      border-color: #4338CA;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+    .music-card.is-playing {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
     }
 
     .card-cover {
       aspect-ratio: 1 / 1;
-      background: #0a0f1c;
+      background: var(--color-primary);
       position: relative;
-      cursor: pointer;
       overflow: hidden;
     }
     .card-cover img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
       display: block;
+      transition: transform 250ms ease;
     }
-    .music-card:hover .card-cover img {
-      transform: scale(1.05);
-    }
+    .music-card:hover .card-cover img { transform: scale(1.04); }
 
     .card-cover .play-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0,0,0,0.35);
+      background: rgba(15, 15, 35, 0.42);
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.2s;
+      transition: opacity var(--transition);
     }
-    .music-card:hover .play-overlay {
-      opacity: 1;
-    }
+    .music-card:hover .play-overlay,
+    .music-card:focus-within .play-overlay,
+    .music-card.is-playing .play-overlay { opacity: 1; }
+
     .play-overlay .play-btn {
-      width: 48px;
-      height: 48px;
-      background: white;
-      color: #0a0f1c;
+      width: 52px;
+      height: 52px;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      border: none;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      padding-left: 4px;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .duration-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      background: rgba(15, 15, 35, 0.78);
+      color: var(--color-foreground);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .card-body {
-      padding: 12px 14px 14px;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
     .card-title {
       font-size: 15px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
     }
     .card-artist {
       font-size: 13px;
-      color: #64748b;
-      margin-top: 2px;
+      color: var(--color-muted-foreground);
+      margin-top: 3px;
     }
-
     .card-meta {
       display: flex;
       gap: 8px;
-      margin: 12px 0 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 12px 0 10px;
     }
     .tag {
-      background: #1f2937;
-      color: #94a3b8;
+      background: var(--color-muted);
+      color: var(--color-muted-foreground);
       font-size: 11px;
-      padding: 2px 9px;
-      border-radius: 9999px;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
-
+    .bpm {
+      color: var(--color-muted-foreground);
+      font-size: 12px;
+    }
+    .card-moods {
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--color-muted-foreground);
+      line-height: 1.45;
+    }
+    .ai-badge {
+      font-size: 10px;
+      color: var(--color-accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
     .card-actions {
       display: flex;
       gap: 8px;
+      margin-top: auto;
     }
     .card-actions button {
       flex: 1;
-      padding: 9px 0;
+      padding: 10px 0;
       border-radius: 10px;
-      font-size: 12px;
+      font: inherit;
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
       border: none;
+      transition: background var(--transition), transform var(--transition);
     }
     .btn-play {
-      background: #1f2937;
-      color: #e2e8f0;
+      background: var(--color-muted);
+      color: var(--color-foreground);
     }
-    .btn-play:hover { background: #334155; }
+    .btn-play:hover { background: #32324a; }
     .btn-license {
-      background: white;
-      color: #0a0f1c;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
     }
-    .btn-license:hover { background: #f1f5f9; }
+    .btn-license:hover { background: #16a34a; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--color-card);
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-lg);
+      color: var(--color-muted-foreground);
+    }
 
     /* Global Player */
     .global-player {
@@ -385,25 +683,59 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: #111827;
-      border-top: 1px solid #1f2937;
+      background: rgba(27, 27, 48, 0.96);
+      border-top: 1px solid var(--color-border);
       z-index: 200;
       display: none;
+      backdrop-filter: blur(16px);
     }
     .player-inner {
-      max-width: 1480px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 0 32px;
-      height: 76px;
+      padding: 12px 24px;
+      min-height: var(--player-h);
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
     .player-info {
       display: flex;
       align-items: center;
-      gap: 14px;
-      width: 280px;
+      gap: 12px;
+      width: 300px;
+      min-width: 0;
+    }
+    .player-cover {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--color-muted);
+    }
+    .player-play {
+      width: 44px;
+      height: 44px;
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      border: none;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .player-play:hover { background: #16a34a; }
+    .player-copy { min-width: 0; }
+    .player-title {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-artist {
+      font-size: 12px;
+      color: var(--color-muted-foreground);
     }
     .progress-container {
       flex: 1;
@@ -412,24 +744,51 @@
       align-items: center;
       gap: 12px;
     }
-    .progress-container input[type="range"] {
+    .time-label {
+      font-size: 12px;
+      color: var(--color-muted-foreground);
+      width: 36px;
+      font-variant-numeric: tabular-nums;
+    }
+    .progress-container input[type="range"],
+    .volume-wrap input[type="range"] {
       flex: 1;
-      accent-color: #6366f1;
+      accent-color: var(--color-accent);
+      cursor: pointer;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 112px;
+      color: var(--color-muted-foreground);
+    }
+    .player-license {
+      padding: 8px 14px;
+      font-size: 12px;
     }
 
     /* Modals */
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(8, 8, 20, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 300;
+      padding: 16px;
     }
     .modal-content {
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
       border-radius: 20px;
       padding: 28px;
       width: 100%;
@@ -437,427 +796,565 @@
       max-height: 92vh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow-card);
     }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-weight: 700;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.02em;
+    }
+    .live-badge {
+      background: var(--color-destructive);
+      color: var(--color-on-destructive);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--color-border);
+      background: var(--color-muted);
+      color: var(--color-foreground);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .modal-track {
+      font-size: 14px;
+      color: var(--color-muted-foreground);
+      margin-top: 4px;
+    }
+    .license-note {
+      font-size: 12px;
+      color: var(--color-muted-foreground);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .license-option {
+      border: 1px solid var(--color-border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .license-option:hover { border-color: var(--color-secondary); }
+    .license-option.selected {
+      border-color: var(--color-accent);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .license-option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .license-option-name { font-weight: 600; font-size: 15px; }
+    .license-option-desc {
+      font-size: 12px;
+      color: var(--color-muted-foreground);
+      margin-top: 2px;
+    }
+    .license-option-price {
+      font-weight: 700;
+      font-size: 16px;
+      min-width: 64px;
+      text-align: right;
+    }
+    .license-summary {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      font-size: 13px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--color-muted-foreground);
+    }
+    .summary-price { font-weight: 600; color: var(--color-foreground); }
+    .summary-note {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--color-muted-foreground);
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--color-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .success-details {
+      background: var(--color-background);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+    .success-actions { display: flex; gap: 10px; }
+    .success-actions button { flex: 1; height: 46px; }
 
     .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
       background: #166534;
-      color: white;
-      padding: 14px 22px;
+      color: #F8FAFC;
+      padding: 14px 18px;
       border-radius: 12px;
       font-size: 14px;
-      z-index: 400;
+      margin-top: 8px;
+      box-shadow: var(--shadow-card);
+      max-width: min(420px, calc(100vw - 32px));
     }
 
-    /* ============================================================
-       MOBILE EXPERIENCE — Making it overwhelmingly good on phones
-       ============================================================ */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 28px 0 36px;
+      color: var(--color-muted-foreground);
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .usecase-grid { grid-template-columns: repeat(2, 1fr); }
+      .license-preview-grid { grid-template-columns: 1fr; }
+    }
 
     @media (max-width: 768px) {
-      .container {
-        padding: 0 12px;
+      .container { padding: 0 16px; }
+      .nav-inner {
+        flex-wrap: wrap;
+        padding: 12px 0;
+        min-height: auto;
       }
-
+      .nav-links { order: 3; width: 100%; }
+      .search-bar { width: 100%; }
+      .hero { padding: 40px 0 32px; text-align: left; }
+      .hero h1, .hero p { margin-left: 0; margin-right: 0; }
+      .hero-actions, .hero-stats { justify-content: flex-start; }
+      .hero p { font-size: 16px; }
       .main-layout {
         flex-direction: column;
         gap: 16px;
-        padding: 16px 0 90px;
       }
-
-      .sidebar {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid #1f2937;
-        margin-bottom: 8px;
-      }
-
-      .sidebar > div {
-        flex: 1 1 45%;
-        min-width: 140px;
-      }
-
-      /* Make mobile filters feel more premium */
-      .sidebar-title {
-        font-size: 10px;
-        margin-bottom: 4px;
-        color: #64748b;
-      }
-
-      .mood-chip {
-        font-size: 12px;
-        padding: 5px 11px;
-      }
-
-      .sidebar-title {
-        font-size: 10px;
-        margin-bottom: 6px;
-      }
-
-      .music-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-      }
-
-      .card-cover {
-        aspect-ratio: 1 / 1;
-      }
-
-      .card-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-      }
-
-      .card-body {
-        padding: 8px 10px 10px;
-      }
-
-      .card-title {
-        font-size: 13px;
-        line-height: 1.2;
-      }
-
-      .card-artist {
-        font-size: 11px;
-      }
-
-      .hero {
-        padding: 24px 0 20px;
-      }
-
-      .hero h1 {
-        font-size: 32px;
-        line-height: 1.1;
-      }
-
-      .hero p {
-        font-size: 14px;
-        margin-bottom: 16px;
-      }
-
+      .sidebar { width: 100%; }
+      .sidebar-panel { position: static; }
       .results-header {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        margin-bottom: 12px;
+        align-items: stretch;
       }
-
-      .results-count {
-        font-size: 16px;
-      }
-
-      .controls {
-        width: 100%;
-      }
-
-      .controls input {
-        width: 100%;
-        font-size: 14px;
-      }
-
-      .controls select {
-        font-size: 13px;
-      }
-
-      .nav-inner {
+      .controls { width: 100%; }
+      .controls input { width: 100%; flex: 1; }
+      .music-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cta-band { flex-direction: column; align-items: flex-start; }
+      .nav-inner { gap: 10px; padding: 10px 0; }
+      .nav-links { order: 3; width: 100%; }
+      .player-inner {
+        display: flex;
         flex-wrap: wrap;
-        height: auto;
-        padding: 8px 0;
-      }
-
-      .search-bar {
-        width: 100%;
-        max-width: none;
-        margin-top: 8px;
-      }
-
-      .global-player .player-inner {
-        padding: 8px 12px;
+        align-items: center;
+        padding: 10px 16px 12px;
         gap: 10px;
       }
-
-      .modal-content {
-        padding: 18px;
-        border-radius: 16px;
-        margin: 8px;
-        max-height: 94vh;
+      .player-info { width: auto; flex: 1 1 160px; min-width: 0; }
+      .player-title { white-space: nowrap; }
+      .progress-container { order: 3; flex: 1 1 100%; width: 100%; max-width: none; }
+      .player-controls { margin-left: 0; flex: 0 0 auto; }
+      .volume-wrap { display: none; }
+      .player-license { white-space: nowrap; padding: 8px 12px; font-size: 12px; }
+      body.player-open { padding-bottom: 148px; }
+      button, .mood-chip, .filter-option, .btn-play, .btn-license, .play-btn {
+        min-height: 44px;
       }
     }
 
     @media (max-width: 480px) {
-      .music-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .card-cover {
-        aspect-ratio: 1 / 1;
-      }
-
-      .card-cover img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-      }
-
-      .card-body {
-        padding: 6px 8px 8px;
-      }
-
-      .card-title {
-        font-size: 12px;
-      }
-
-      .mood-chip {
-        font-size: 11px;
-        padding: 4px 10px;
-      }
-
-      .player-inner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-      }
-
-      .global-player .progress-container {
-        order: -1;
-        width: 100%;
-      }
+      .music-grid { grid-template-columns: 1fr; }
+      .feature-grid, .usecase-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 16px; }
     }
 
-    /* Stronger touch targets on mobile */
-    @media (max-width: 768px) {
-      button,
-      .mood-chip,
-      .filter-option,
-      .btn-play,
-      .btn-license,
-      .play-btn {
-        min-height: 44px;
-        min-width: 44px;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
-    }
-
-    /* Desktop hero improvements - better use of space without affecting mobile */
-    @media (min-width: 900px) {
-      .hero {
-        text-align: center;
-      }
-
-      .hero h1 {
-        max-width: 900px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero p {
-        max-width: 700px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      /* Center the button row and stats row */
-      .hero > div[style*="display:flex"] {
-        justify-content: center;
-        margin-left: auto;
-        margin-right: auto;
+      .music-card:hover,
+      .btn-primary:hover,
+      .btn-accent:hover,
+      .btn-secondary:hover {
+        transform: none;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#catalog">Skip to catalog</a>
 
-  <!-- Navbar -->
   <nav>
     <div class="container">
       <div class="nav-inner">
-        <div class="logo">
-          <div class="logo-dot"><i class="fa-solid fa-infinity"></i></div>
-          <span class="font-display">Aether</span>
-        </div>
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </span>
+          <span>Aether</span>
+        </a>
 
         <div class="nav-links">
-          <a href="#" class="active">Browse</a>
+          <a href="#catalog" class="active">Browse</a>
+          <a href="#features">Features</a>
+          <a href="#licenses">Licenses</a>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <div class="search-bar">
-            <i class="fa-solid fa-search" style="color:#64748b"></i>
-            <input id="nav-search" placeholder="Search tracks..." onkeyup="if (event.key === 'Enter') quickSearch()">
-          </div>
+        <div class="search-bar">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="nav-search" type="search" placeholder="Search tracks..." aria-label="Search tracks" oninput="quickSearch()" onkeyup="if (event.key === 'Enter') quickSearch()">
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <div class="container">
-    <div class="hero">
-      <h1>Premium AI Music.<br>Licensed in Seconds.</h1>
-      <p>High-quality AI-generated tracks with instant commercial licenses.</p>
-      
-      <div style="display:flex; gap:12px;">
-        <button onclick="document.getElementById('main-search').focus()" class="btn-primary">Browse tracks</button>
+  <div class="container" id="top">
+    <section class="hero">
+      <div class="eyebrow">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v18"></path>
+          <path d="M5 8v8"></path>
+          <path d="M19 8v8"></path>
+          <path d="M8 5v14"></path>
+          <path d="M16 5v14"></path>
+        </svg>
+        Premium AI music licensing
       </div>
-
-    </div>
+      <h1>Premium AI Music. Licensed in Seconds.</h1>
+      <p>High-quality AI-generated tracks with instant commercial licenses. Preview any song, pick a license, and download the MP3 after checkout.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="browseTracks()">
+          Browse tracks
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+        </button>
+        <a class="btn-ghost" href="#licenses">See license options</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="hero-track-count">13</strong><span>Catalog tracks</span></div>
+        <div class="hero-stat"><strong>90s</strong><span>Free previews</span></div>
+        <div class="hero-stat"><strong>$1.50</strong><span>Licenses from</span></div>
+      </div>
+    </section>
   </div>
 
-  <!-- Main Content -->
-  <div class="container">
-    <div class="main-layout">
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Why Aether</p>
+        <h2>A focused catalog built for fast licensing</h2>
+        <p>One clear action on every card: preview the track, then license it when it fits the project.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M5 21h14"></path></svg>
+          </div>
+          <h3>Instant licenses</h3>
+          <p>Choose Personal, Commercial, or Broadcast &amp; Sync and complete checkout without a sales call.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+          </div>
+          <h3>90-second previews</h3>
+          <p>Listen before you buy. The player keeps the first minute and a half available on every track.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          </div>
+          <h3>Genre and mood search</h3>
+          <p>Filter by genre, tap mood chips, and sort the catalog until the right cue is obvious.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a14 14 0 0 1 0 18"></path><path d="M12 3a14 14 0 0 0 0 18"></path></svg>
+          </div>
+          <h3>Worldwide and perpetual</h3>
+          <p>Every license is non-exclusive, worldwide, and perpetual, with clear limits on raw-file resale.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V8a5 5 0 0 1 10 0v3"></path></svg>
+          </div>
+          <h3>Secure PayPal checkout</h3>
+          <p>Orders are created and captured on the server. The MP3 download unlocks only after payment is confirmed.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V7z"></path></svg>
+          </div>
+          <h3>Clear usage rights</h3>
+          <p>Each tier spells out where you can use the track, from social posts to client work and broadcast.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-      <!-- Sidebar -->
-      <div class="sidebar">
-        <div style="margin-bottom:28px;">
-          <div class="sidebar-title">Genre</div>
-          <div id="filter-genres"></div>
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Catalog</p>
+        <h2>Browse the current collection</h2>
+        <p>Search by title or mood, then preview or license any track from its card.</p>
+      </div>
+
+      <div class="main-layout">
+        <aside class="sidebar">
+          <div class="sidebar-panel">
+            <div style="margin-bottom:24px;">
+              <div class="sidebar-title">Genre</div>
+              <div id="filter-genres"></div>
+            </div>
+            <div>
+              <div class="sidebar-title">Mood</div>
+              <div id="filter-moods"></div>
+            </div>
+          </div>
+        </aside>
+
+        <div style="flex:1; min-width:0;">
+          <div class="results-header">
+            <div>
+              <span id="results-count" class="results-count">Loading tracks...</span>
+            </div>
+            <div class="controls">
+              <input id="main-search" type="search" placeholder="Search title or mood..." aria-label="Search title or mood" oninput="applyFilters()">
+              <select id="sort-select" aria-label="Sort tracks" onchange="applyFilters()">
+                <option value="popular">Most popular</option>
+                <option value="newest">Newest first</option>
+                <option value="duration-asc">Shortest first</option>
+                <option value="duration-desc">Longest first</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tracks-grid" class="music-grid"></div>
         </div>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Use cases</p>
+        <h2>Built for the places these tracks actually play</h2>
+        <p>Pick the license that matches the project, then keep the original catalog audio for your edit.</p>
+      </div>
+      <div class="usecase-grid">
+        <article class="usecase-card">
+          <div class="usecase-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m10 9 5 3-5 3z"></path></svg>
+          </div>
+          <h3>YouTube and social</h3>
+          <p>Personal licenses cover monetized videos, social posts, and podcasts.</p>
+        </article>
+        <article class="usecase-card">
+          <div class="usecase-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 15v-4"></path><path d="M12 15V8"></path><path d="M16 15v-6"></path></svg>
+          </div>
+          <h3>Client and brand work</h3>
+          <p>Commercial licenses cover websites, apps, and ads under a $10k budget.</p>
+        </article>
+        <article class="usecase-card">
+          <div class="usecase-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16v10H4z"></path><path d="M8 7V5h8v2"></path></svg>
+          </div>
+          <h3>Film, TV, and radio</h3>
+          <p>Broadcast &amp; Sync covers larger campaigns and sync placements.</p>
+        </article>
+        <article class="usecase-card">
+          <div class="usecase-icon" aria-hidden="true">
+            <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"></path><path d="M5 8v8"></path><path d="M19 8v8"></path></svg>
+          </div>
+          <h3>Independent releases</h3>
+          <p>Keep a consistent sonic identity with original AI-generated cues.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="licenses">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">Licenses</p>
+        <h2>Three tiers, one checkout</h2>
+        <p>Open any track, choose a license, and pay with PayPal. Full terms appear after purchase.</p>
+      </div>
+      <div class="license-preview-grid">
+        <article class="license-preview-card">
+          <h3>Personal License</h3>
+          <div class="price">$1.50</div>
+          <p>Personal projects, YouTube (monetized OK), social media, and podcasts.</p>
+        </article>
+        <article class="license-preview-card">
+          <h3>Commercial License</h3>
+          <div class="price">$4.99</div>
+          <p>Business use, client projects, apps, websites, and ads under $10k budget.</p>
+        </article>
+        <article class="license-preview-card">
+          <h3>Broadcast &amp; Sync</h3>
+          <div class="price">$19.99</div>
+          <p>TV, film, radio, large advertising campaigns, and sync placements.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
         <div>
-          <div class="sidebar-title">Mood</div>
-          <div id="filter-moods" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          <h2>Find a track and license it today</h2>
+          <p>Preview the catalog, then complete checkout when a cue fits the cut.</p>
         </div>
+        <button type="button" class="btn-primary" onclick="browseTracks()">Browse tracks</button>
       </div>
-
-      <!-- Results -->
-      <div style="flex:1; min-width:0;">
-        <div class="results-header">
-          <div>
-            <span id="results-count" class="results-count">Loading tracks...</span>
-          </div>
-          <div class="controls">
-            <input id="main-search" type="text" placeholder="Search title or mood..." oninput="applyFilters()">
-            <select id="sort-select" onchange="applyFilters()">
-              <option value="popular">Most popular</option>
-              <option value="newest">Newest first</option>
-              <option value="duration-asc">Shortest first</option>
-              <option value="duration-desc">Longest first</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="tracks-grid" class="music-grid"></div>
-      </div>
-
     </div>
-  </div>
+  </section>
 
-  <!-- Global Player -->
-  <div id="global-player" class="global-player">
+  <footer>
+    <div class="container footer-inner">
+      <div>Aether • Premium AI Music</div>
+      <div>Non-exclusive licenses • Instant MP3 download after payment</div>
+    </div>
+  </footer>
+
+  <div id="global-player" class="global-player" role="region" aria-label="Audio preview player">
     <div class="player-inner">
       <div class="player-info">
-        <div onclick="togglePlay()" style="width:42px; height:42px; background:#1f2937; border-radius:10px; display:flex; align-items:center; justify-content:center; cursor:pointer;">
-          <i id="player-play-icon" class="fa-solid fa-play" style="margin-left:2px;"></i>
-        </div>
-        <div>
-          <div id="player-title" style="font-weight:600; font-size:14px;"></div>
-          <div id="player-artist" style="font-size:12px; color:#64748b;"></div>
+        <img id="player-cover" class="player-cover" alt="" hidden>
+        <button type="button" class="player-play" onclick="togglePlay()" aria-label="Play or pause preview">
+          <span id="player-play-icon" aria-hidden="true"></span>
+        </button>
+        <div class="player-copy">
+          <div id="player-title" class="player-title"></div>
+          <div id="player-artist" class="player-artist"></div>
         </div>
       </div>
 
       <div class="progress-container">
-        <span id="player-current-time" style="font-size:12px; color:#64748b; width:36px; text-align:right;">0:00</span>
-        <input type="range" id="player-progress" min="0" max="100" value="0" oninput="seekAudio()">
-        <span id="player-duration" style="font-size:12px; color:#64748b; width:36px;">3:12</span>
+        <span id="player-current-time" class="time-label" style="text-align:right;">0:00</span>
+        <input type="range" id="player-progress" min="0" max="100" value="0" aria-label="Preview progress" oninput="seekAudio()">
+        <span id="player-duration" class="time-label">1:30</span>
       </div>
 
-      <div style="display:flex; align-items:center; gap:18px; margin-left:auto;">
-        <button onclick="togglePlay()" style="background:none; border:none; color:white; font-size:20px; cursor:pointer;"><i id="player-main-play" class="fa-solid fa-play"></i></button>
-        <div style="display:flex; align-items:center; gap:8px; width:110px;">
-          <i class="fa-solid fa-volume-low" style="color:#64748b;"></i>
-          <input type="range" id="player-volume" min="0" max="100" value="80" oninput="setVolume()">
+      <div class="player-controls">
+        <div class="volume-wrap">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 10v4h4l5 4V6L8 10H4z"></path>
+            <path d="M16 9a4 4 0 0 1 0 6"></path>
+          </svg>
+          <input type="range" id="player-volume" min="0" max="100" value="80" aria-label="Volume" oninput="setVolume()">
         </div>
-        <button onclick="downloadCurrentTrack()" class="btn-secondary" style="padding:6px 14px; font-size:12px;">License &amp; Download</button>
+        <button type="button" onclick="downloadCurrentTrack()" class="btn-primary player-license">License &amp; Download</button>
       </div>
     </div>
   </div>
 
-  <!-- License Modal -->
-  <div id="download-modal" class="modal" onclick="if (event.target.id === 'download-modal') hideDownloadModal()">
-    <div class="modal-content" onclick="event.stopImmediatePropagation()" style="max-width: 520px; width: 100%;">
-      <!-- Header -->
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+  <div id="download-modal" class="modal" onclick="if (event.target.id === 'download-modal') hideDownloadModal()" role="dialog" aria-modal="true" aria-labelledby="license-modal-title">
+    <div class="modal-content" onclick="event.stopImmediatePropagation()">
+      <div class="modal-header">
         <div>
-          <div style="font-weight:700; font-size:18px; display:flex; align-items:center; gap:8px;">
+          <div class="modal-title" id="license-modal-title">
             Choose Your License
-            <span id="live-badge" style="
-              background: linear-gradient(90deg, #b91c1c, #7f1d1d);
-              color: white;
-              font-size: 9.5px;
-              font-weight: 800;
-              padding: 3px 9px;
-              border-radius: 9999px;
-              letter-spacing: 1px;
-              box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
-            ">LIVE</span>
+            <span id="live-badge" class="live-badge">LIVE</span>
           </div>
-          <div id="modal-track-title" style="font-size:14px; color:#64748b; margin-top:4px;"></div>
+          <div id="modal-track-title" class="modal-track"></div>
         </div>
-        <span onclick="hideDownloadModal()" style="font-size:28px; cursor:pointer; color:#64748b; line-height:1;">&times;</span>
+        <button type="button" class="modal-close" onclick="hideDownloadModal()" aria-label="Close license dialog">&times;</button>
       </div>
 
-      <!-- License Tiers -->
-      <div style="font-size:11px; color:#64748b; margin-bottom:12px; line-height:1.3;">
-        All licenses are <strong>non-exclusive</strong>, worldwide, and perpetual. 
-        You may not resell or redistribute the raw audio file. 
+      <div class="license-note">
+        All licenses are <strong>non-exclusive</strong>, worldwide, and perpetual.
+        You may not resell or redistribute the raw audio file.
         Full terms are shown after purchase.
       </div>
       <div id="license-options" style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;"></div>
-
-      <!-- PayPal Container -->
       <div id="paypal-container" style="margin-top:12px; min-height: 50px;"></div>
-
-      <!-- Live Warning (populated by JS for responsive behavior) -->
       <div id="live-warning"></div>
-
-      <!-- Selected Summary -->
-      <div id="license-summary" style="display:none; margin-top:16px; padding-top:16px; border-top:1px solid #1f2937; font-size:13px;">
-        <div style="display:flex; justify-content:space-between; color:#94a3b8;">
+      <div id="license-summary" class="license-summary">
+        <div class="summary-row">
           <div id="summary-tier"></div>
-          <div id="summary-price" style="font-weight:600; color:white;"></div>
+          <div id="summary-price" class="summary-price"></div>
         </div>
-        <div style="margin-top:8px; font-size:11px; color:#64748b;">
+        <div class="summary-note">
           Non-exclusive license • Perpetual • Worldwide • No resale or redistribution of the raw track
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Post-Purchase Success Modal -->
-  <div id="success-modal" class="modal" onclick="if (event.target.id === 'success-modal') hideSuccessModal()">
+  <div id="success-modal" class="modal" onclick="if (event.target.id === 'success-modal') hideSuccessModal()" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
     <div class="modal-content" onclick="event.stopImmediatePropagation()" style="max-width: 480px;">
       <div style="text-align:center; margin-bottom:20px;">
-        <div style="width:64px; height:64px; background:#166534; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
-          <i class="fa-solid fa-check" style="font-size:32px; color:#4ade80;"></i>
+        <div class="success-icon" aria-hidden="true">
+          <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"></path></svg>
         </div>
-        <div style="font-size:22px; font-weight:700; margin-bottom:6px;">Thank You!</div>
-        <div style="color:#64748b;">Your payment was successful.</div>
+        <div id="success-modal-title" style="font-size:22px; font-weight:700; margin-bottom:6px;">Thank You!</div>
+        <div style="color:var(--color-muted-foreground);">Your payment was successful.</div>
       </div>
 
-      <div id="success-details" style="background:#0a0f1c; border:1px solid #1f2937; border-radius:12px; padding:16px; margin-bottom:20px; font-size:13px;">
-        <!-- Populated by JS -->
-      </div>
+      <div id="success-details" class="success-details"></div>
 
-      <div style="display:flex; gap:10px;">
-        <button onclick="downloadPurchasedTrack()" style="flex:1; height:46px; background:white; color:#0a0f1c; border:none; border-radius:12px; font-weight:700; cursor:pointer;">
-          <i class="fa-solid fa-download"></i> Download MP3
+      <div class="success-actions">
+        <button type="button" class="btn-primary" onclick="downloadPurchasedTrack()">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M5 21h14"></path></svg>
+          Download MP3
         </button>
-        <button onclick="hideSuccessModal()" style="flex:1; height:46px; background:transparent; color:#e2e8f0; border:1px solid #334155; border-radius:12px; font-weight:600;">
-          Close
-        </button>
+        <button type="button" class="btn-ghost" onclick="hideSuccessModal()">Close</button>
       </div>
 
-      <!-- Fallback link removed to prevent re-use without fresh payment -->
-
-      <div style="margin-top:12px; font-size:11px; color:#64748b; text-align:center; line-height:1.4;">
+      <div style="margin-top:12px; font-size:12px; color:var(--color-muted-foreground); text-align:center; line-height:1.5;">
         A receipt was sent to your PayPal email.<br>
         If the download doesn't start, click the button above again.
       </div>
@@ -876,8 +1373,43 @@
 
     const PREVIEW_SECONDS = 90; // Preview length in seconds (1.5 minutes)
 
+    const ICON_PLAY = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
+    const ICON_PAUSE = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>';
+
+    function prefersReducedMotion() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function formatTrackCount(count) {
+      return `${count.toLocaleString()} ${count === 1 ? 'track' : 'tracks'}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setPlayerPlaying(isPlaying) {
+      const icon = isPlaying ? ICON_PAUSE : ICON_PLAY;
+      const playIcon = document.getElementById('player-play-icon');
+      if (playIcon) playIcon.innerHTML = icon;
+    }
+
+    function browseTracks() {
+      const catalog = document.getElementById('catalog');
+      if (catalog) {
+        catalog.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+      const search = document.getElementById('main-search');
+      if (search) search.focus();
+    }
+
     function isMobileDevice() {
-      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) 
+      return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
              || window.innerWidth < 768;
     }
 
@@ -889,7 +1421,6 @@
       if (!warningContainer) return;
 
       if (isMobile) {
-        // ==================== MOBILE - EPIC VERSION ====================
         if (badge) {
           badge.style.fontSize = '11px';
           badge.style.padding = '4px 10px';
@@ -899,33 +1430,31 @@
         warningContainer.innerHTML = `
           <div style="
             margin-top: 16px;
-            background: linear-gradient(145deg, #3f0f0f, #1f0a0a);
-            border: 1px solid #7f1d1d;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.45);
             border-radius: 14px;
             padding: 16px 18px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
           ">
             <div style="
               display: inline-flex;
               align-items: center;
               gap: 8px;
-              background: #450a0a;
+              background: rgba(239, 68, 68, 0.16);
               padding: 4px 14px;
               border-radius: 9999px;
               margin-bottom: 10px;
             ">
-              <span style="color:#f87171; font-size:13px;">●</span>
+              <span style="color:#EF4444; font-size:13px;">●</span>
               <span style="
-                color: #fca5a5;
+                color: #F8FAFC;
                 font-size: 12px;
                 font-weight: 800;
                 letter-spacing: 1.5px;
               ">LIVE PAYMENTS ENABLED</span>
             </div>
-            
             <div style="
-              color: #f3e8e8;
+              color: #F8FAFC;
               font-size: 14.5px;
               font-weight: 700;
               line-height: 1.3;
@@ -934,24 +1463,22 @@
               Real money will be charged
             </div>
             <div style="
-              color: #9f7a7a;
+              color: #94A3B8;
               font-size: 12px;
               font-weight: 500;
             ">
               Secured by PayPal • No test mode
             </div>
-            <div style="margin-top:8px; font-size:11px; color:#c08484; line-height:1.3;">
+            <div style="margin-top:8px; font-size:11px; color:#94A3B8; line-height:1.3;">
               To test a purchase yourself, use a <strong>different PayPal account</strong> (the seller account cannot buy from itself).
             </div>
           </div>
         `;
       } else {
-        // ==================== DESKTOP - EPIC VERSION ====================
         if (badge) {
           badge.style.fontSize = '9.5px';
           badge.style.padding = '3px 9px';
           badge.style.letterSpacing = '1px';
-          badge.style.background = 'linear-gradient(90deg, #b91c1c, #7f1d1d)';
         }
 
         warningContainer.innerHTML = `
@@ -961,24 +1488,24 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: rgba(127, 29, 29, 0.08);
-            border: 1px solid rgba(127, 29, 29, 0.25);
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.28);
             border-radius: 9999px;
             padding: 6px 16px;
           ">
             <span style="
-              color: #f87171;
+              color: #EF4444;
               font-size: 10px;
               font-weight: 700;
               letter-spacing: 1px;
             ">● LIVE</span>
             <span style="
-              color: #b91c1c;
+              color: #F8FAFC;
               font-size: 11px;
               font-weight: 600;
             ">Real payments • No sandbox</span>
           </div>
-          <div style="margin-top:4px; font-size:10px; color:#c08484; text-align:center;">
+          <div style="margin-top:4px; font-size:10px; color:#94A3B8; text-align:center;">
             (Use a different PayPal account than the seller's to test purchases)
           </div>
         `;
@@ -1000,7 +1527,6 @@
         allTracks = rawTracks.map(normalizeTrack);
         filteredTracks = [...allTracks];
 
-        // Light runtime validation (helps catch bad data early)
         const problems = [];
         allTracks.forEach(t => {
           if (!t.bpm || t.bpm < 40) problems.push(`Low/zero BPM: ${t.title}`);
@@ -1013,7 +1539,9 @@
 
         renderFilters();
         renderTracks();
-        document.getElementById('results-count').textContent = `${allTracks.length.toLocaleString()} tracks`;
+        document.getElementById('results-count').textContent = formatTrackCount(allTracks.length);
+        const heroCount = document.getElementById('hero-track-count');
+        if (heroCount) heroCount.textContent = String(allTracks.length);
       } catch (e) {
         console.error("Failed to load tracks.json", e);
         document.getElementById('results-count').textContent = "Failed to load tracks";
@@ -1023,7 +1551,6 @@
     function normalizeTrack(t) {
       const track = { ...t };
 
-      // Ensure mood is always a clean array of strings
       if (Array.isArray(track.mood)) {
         track.mood = track.mood.map(m => String(m || '').trim()).filter(Boolean);
       } else if (typeof track.mood === 'string' && track.mood) {
@@ -1032,13 +1559,11 @@
         track.mood = [];
       }
 
-      // Ensure subgenres is always an array
       if (!Array.isArray(track.subgenres)) {
         track.subgenres = track.subgenres ? [track.subgenres] : [];
       }
       track.subgenres = track.subgenres.map(s => String(s || '').trim()).filter(Boolean);
 
-      // Clean genre for reliable filtering (take first part if comma-separated junk exists)
       if (typeof track.genre === 'string' && track.genre) {
         track._rawGenre = track.genre;
         track.genre = track.genre.split(',')[0].trim();
@@ -1046,7 +1571,6 @@
         track.genre = track.genre || 'Other';
       }
 
-      // Normalize numeric fields defensively
       track.bpm = Number(track.bpm) || 0;
       track.plays = Number(track.plays) || 0;
       track.downloads = Number(track.downloads) || 0;
@@ -1057,10 +1581,8 @@
 
     // ==================== FILTERS ====================
     function renderFilters() {
-      // Unique primary genres (after normalization)
       const genres = [...new Set(allTracks.map(t => t.genre))].filter(Boolean).sort();
 
-      // Properly flatten mood arrays for filter chips
       const moodSet = new Set();
       allTracks.forEach(t => {
         (t.mood || []).forEach(m => {
@@ -1072,14 +1594,14 @@
       const genreEl = document.getElementById('filter-genres');
       genreEl.innerHTML = genres.map(g => `
         <label class="filter-option">
-          <input type="checkbox" value="${g}" onchange="applyFilters()" style="accent-color:#6366f1">
-          <span>${g}</span>
+          <input type="checkbox" value="${escapeHtml(g)}" onchange="applyFilters()">
+          <span>${escapeHtml(g)}</span>
         </label>
       `).join('');
 
       const moodEl = document.getElementById('filter-moods');
       moodEl.innerHTML = moods.map(m => `
-        <div onclick="toggleMoodFilter(this)" class="mood-chip">${m}</div>
+        <button type="button" onclick="toggleMoodFilter(this)" class="mood-chip">${escapeHtml(m)}</button>
       `).join('');
     }
 
@@ -1100,7 +1622,6 @@
         const hay = `${t.title} ${t.artist} ${t.genre} ${moodStr}`.toLowerCase();
 
         if (search && !hay.includes(search)) return false;
-
         if (activeGenres.length && !activeGenres.includes(t.genre)) return false;
 
         if (activeMoods.length) {
@@ -1134,49 +1655,52 @@
     function renderTracks() {
       const grid = document.getElementById('tracks-grid');
       const countEl = document.getElementById('results-count');
-      countEl.textContent = `${filteredTracks.length.toLocaleString()} tracks`;
+      countEl.textContent = formatTrackCount(filteredTracks.length);
 
       grid.innerHTML = '';
 
+      if (!filteredTracks.length) {
+        grid.innerHTML = `<div class="empty-state">No tracks match those filters. Clear search, genre, or mood to see the full catalog.</div>`;
+        return;
+      }
+
       filteredTracks.forEach(track => {
         const card = document.createElement('div');
-        card.className = 'music-card';
+        card.className = 'music-card' + (currentTrackId === track.id ? ' is-playing' : '');
+        card.dataset.trackId = String(track.id);
 
         const hasCover = track.cover && track.cover.trim() !== '';
+        const moodLabel = Array.isArray(track.mood) ? track.mood.join(' • ') : (track.mood || '');
+        const subgenreLabel = track.subgenres && track.subgenres.length ? track.subgenres.join(' • ') : '';
 
         card.innerHTML = `
-          <div class="card-cover" onclick="playTrack(${track.id})">
-            ${hasCover 
-              ? `<img src="${track.cover}" alt="${track.title}">` 
-              : `<div style="width:100%;height:100%;background:#0a0f1c;display:flex;align-items:center;justify-content:center;color:#475569;"><i class="fa-solid fa-music" style="font-size:42px;opacity:0.4"></i></div>`
+          <div class="card-cover" onclick="playTrack(${track.id})" role="button" tabindex="0" aria-label="Preview ${escapeHtml(track.title)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playTrack(${track.id});}">
+            ${hasCover
+              ? `<img src="${escapeHtml(track.cover)}" alt="${escapeHtml(track.title)}">`
+              : `<div style="width:100%;height:100%;background:#1E1B4B;display:flex;align-items:center;justify-content:center;color:#94A3B8;"><svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg></div>`
             }
             <div class="play-overlay">
-              <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+              <div class="play-btn">${currentTrackId === track.id && currentAudio && !currentAudio.paused ? ICON_PAUSE : ICON_PLAY}</div>
             </div>
-            <div style="position:absolute;bottom:8px;right:8px;font-size:10px;font-family:monospace;background:rgba(0,0,0,0.6);padding:1px 6px;border-radius:4px;">
-              ${track.duration}
-            </div>
+            <div class="duration-badge">${escapeHtml(track.duration)}</div>
           </div>
 
           <div class="card-body">
-            <div class="card-title">${track.title}</div>
-            <div class="card-artist">${track.artist}</div>
+            <div class="card-title">${escapeHtml(track.title)}</div>
+            <div class="card-artist">${escapeHtml(track.artist)}</div>
 
             <div class="card-meta">
-              <span class="tag">${track.genre}${track.subgenres ? ' / ' + track.subgenres.join(' / ') : ''}</span>
-              <span style="color:#64748b;font-size:12px;">${track.bpm} BPM</span>
+              <span class="tag">${escapeHtml(track.genre)}</span>
+              <span class="bpm">${track.bpm} BPM</span>
             </div>
 
-            ${track.mood ? `
-            <div style="margin-bottom:10px; font-size:11px; color:#94a3b8; line-height:1.3;">
-              ${Array.isArray(track.mood) ? track.mood.join(' • ') : track.mood}
-            </div>` : ''}
-
-            ${track.aiGenerated ? `<div style="font-size:10px; color:#6366f1; font-weight:600; margin-bottom:8px;">AI GENERATED</div>` : ''}
+            ${subgenreLabel ? `<div class="card-moods">${escapeHtml(subgenreLabel)}</div>` : ''}
+            ${moodLabel ? `<div class="card-moods">${escapeHtml(moodLabel)}</div>` : ''}
+            ${track.aiGenerated ? `<div class="ai-badge">AI GENERATED</div>` : ''}
 
             <div class="card-actions">
-              <button class="btn-play" onclick="event.stopImmediatePropagation(); playTrack(${track.id})">Preview</button>
-              <button class="btn-license" onclick="event.stopImmediatePropagation(); showDownloadModal(${track.id})">License</button>
+              <button type="button" class="btn-play" onclick="event.stopImmediatePropagation(); playTrack(${track.id})">Preview</button>
+              <button type="button" class="btn-license" onclick="event.stopImmediatePropagation(); showDownloadModal(${track.id})">License</button>
             </div>
           </div>
         `;
@@ -1191,14 +1715,25 @@
 
       const player = document.getElementById('global-player');
       player.style.display = 'block';
+      document.body.classList.add('player-open');
 
       document.getElementById('player-title').textContent = track.title;
       document.getElementById('player-artist').textContent = track.artist;
 
-      // Show preview length instead of full duration
+      const coverEl = document.getElementById('player-cover');
+      if (coverEl) {
+        if (track.cover) {
+          coverEl.src = track.cover;
+          coverEl.alt = track.title;
+          coverEl.hidden = false;
+        } else {
+          coverEl.hidden = true;
+        }
+      }
+
       const previewMins = Math.floor(PREVIEW_SECONDS / 60);
       const previewSecs = PREVIEW_SECONDS % 60;
-      document.getElementById('player-duration').textContent = 
+      document.getElementById('player-duration').textContent =
         `${previewMins}:${previewSecs.toString().padStart(2,'0')}`;
 
       if (currentAudio) currentAudio.pause();
@@ -1210,42 +1745,44 @@
       currentAudio.ontimeupdate = () => {
         updatePlayerProgress();
 
-        // Stop preview after PREVIEW_SECONDS
         if (currentAudio.currentTime >= PREVIEW_SECONDS) {
           currentAudio.pause();
-          document.getElementById('player-play-icon').classList.replace('fa-pause', 'fa-play');
-          document.getElementById('player-main-play').classList.replace('fa-pause', 'fa-play');
+          setPlayerPlaying(false);
           showToast("1.5-minute preview ended. License the track to hear the full song.");
         }
       };
 
       currentAudio.onended = () => {
-        document.getElementById('player-play-icon').classList.replace('fa-pause', 'fa-play');
-        document.getElementById('player-main-play').classList.replace('fa-pause', 'fa-play');
+        setPlayerPlaying(false);
       };
       currentAudio.onerror = () => {
         showToast("Audio failed to load (404 or CORS issue). Upload the MP3s to R2.");
-        document.getElementById('player-play-icon').classList.replace('fa-pause', 'fa-play');
-        document.getElementById('player-main-play').classList.replace('fa-pause', 'fa-play');
+        setPlayerPlaying(false);
       };
 
       currentAudio.play().catch(() => {
         showToast("Could not play audio. Make sure the file exists.");
       });
 
-      // Ensure we don't start past the preview limit
       if (currentAudio.currentTime > PREVIEW_SECONDS) {
         currentAudio.currentTime = 0;
       }
 
-      document.getElementById('player-play-icon').classList.replace('fa-play', 'fa-pause');
-      document.getElementById('player-main-play').classList.replace('fa-play', 'fa-pause');
+      setPlayerPlaying(true);
+      renderTracks();
+
+      const playingCard = document.querySelector(`.music-card[data-track-id="${id}"]`);
+      if (playingCard) {
+        playingCard.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'center'
+        });
+      }
     }
 
     function updatePlayerProgress() {
       if (!currentAudio) return;
 
-      // Cap time display and progress at preview length
       const displayTime = Math.min(currentAudio.currentTime, PREVIEW_SECONDS);
       const percent = (displayTime / PREVIEW_SECONDS) * 100;
 
@@ -1261,7 +1798,6 @@
       const val = document.getElementById('player-progress').value;
       let newTime = (val / 100) * currentAudio.duration;
 
-      // Prevent seeking past the preview limit
       if (newTime > PREVIEW_SECONDS) {
         newTime = PREVIEW_SECONDS;
       }
@@ -1271,17 +1807,13 @@
 
     function togglePlay() {
       if (!currentAudio) return;
-      const icon = document.getElementById('player-play-icon');
-      const main = document.getElementById('player-main-play');
 
       if (currentAudio.paused) {
         currentAudio.play();
-        icon.classList.replace('fa-play', 'fa-pause');
-        main.classList.replace('fa-play', 'fa-pause');
+        setPlayerPlaying(true);
       } else {
         currentAudio.pause();
-        icon.classList.replace('fa-pause', 'fa-play');
-        main.classList.replace('fa-play', 'fa-pause');
+        setPlayerPlaying(false);
       }
     }
 
@@ -1324,49 +1856,43 @@
       selectedTrack = allTracks.find(t => t.id === id);
       if (!selectedTrack) return;
 
-      document.getElementById('modal-track-title').innerHTML = 
-        `${selectedTrack.title} <span style="font-size:12px; color:#64748b;">• ${selectedTrack.duration}</span>`;
+      document.getElementById('modal-track-title').innerHTML =
+        `${escapeHtml(selectedTrack.title)} <span style="font-size:12px; color:var(--color-muted-foreground);">• ${escapeHtml(selectedTrack.duration)}</span>`;
 
       const opts = document.getElementById('license-options');
       opts.innerHTML = '';
 
       LICENSE_TIERS.forEach(tier => {
-        const div = document.createElement('div');
-        div.style.cssText = 'border:1px solid #1f2937; padding:14px 16px; border-radius:12px; cursor:pointer; transition:all .2s ease;';
-        div.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'license-option';
+        btn.innerHTML = `
+          <div class="license-option-row">
             <div>
-              <div style="font-weight:600; font-size:15px;">${tier.name}</div>
-              <div style="font-size:12px; color:#64748b; margin-top:2px;">${tier.description}</div>
+              <div class="license-option-name">${escapeHtml(tier.name)}</div>
+              <div class="license-option-desc">${escapeHtml(tier.description)}</div>
             </div>
-            <div style="text-align:right; font-weight:700; font-size:16px; min-width:64px;">$${tier.price}</div>
+            <div class="license-option-price">$${tier.price.toFixed(2)}</div>
           </div>
         `;
-        div.onclick = () => selectLicenseTier(tier, div);
-        opts.appendChild(div);
+        btn.onclick = () => selectLicenseTier(tier, btn);
+        opts.appendChild(btn);
       });
 
-      // Reset PayPal area
       document.getElementById('paypal-container').innerHTML = '';
       document.getElementById('license-summary').style.display = 'none';
       selectedLicense = null;
 
       document.getElementById('download-modal').style.display = 'flex';
-
-      // Setup responsive Live payment warnings
       setupLiveWarnings();
     }
 
     function selectLicenseTier(tier, element) {
-      // Deselect all
-      document.querySelectorAll('#license-options > div').forEach(el => {
-        el.style.border = '1px solid #1f2937';
-        el.style.background = 'transparent';
+      document.querySelectorAll('#license-options > .license-option').forEach(el => {
+        el.classList.remove('selected');
       });
 
-      // Highlight selected
-      element.style.border = '1px solid #6366f1';
-      element.style.background = '#1e2937';
+      element.classList.add('selected');
 
       selectedLicense = {
         tier: tier.id,
@@ -1376,22 +1902,19 @@
         track: selectedTrack
       };
 
-      // Show summary
       const summary = document.getElementById('license-summary');
       summary.style.display = 'block';
       document.getElementById('summary-tier').textContent = tier.name;
       document.getElementById('summary-price').textContent = '$' + tier.price.toFixed(2);
 
-      // Render PayPal button
       renderPayPalButton();
     }
 
     async function renderPayPalButton() {
       const container = document.getElementById('paypal-container');
-      container.innerHTML = '<div style="text-align:center; color:#64748b; font-size:12px; padding:8px;">Loading PayPal...</div>';
+      container.innerHTML = '<div style="text-align:center; color:var(--color-muted-foreground); font-size:12px; padding:8px;">Loading PayPal...</div>';
 
       try {
-        // Fetch Client ID from server (keeps it out of the initial HTML source)
         const configRes = await fetch('/api/config');
         if (!configRes.ok) throw new Error('Failed to load PayPal config');
         const { clientId } = await configRes.json();
@@ -1408,7 +1931,7 @@
             createPayPalButton(container, clientId);
           };
           script.onerror = () => {
-            container.innerHTML = '<div style="color:#f87171; font-size:13px;">Failed to load PayPal. Please refresh.</div>';
+            container.innerHTML = '<div style="color:#EF4444; font-size:13px;">Failed to load PayPal. Please refresh.</div>';
           };
           document.body.appendChild(script);
         } else {
@@ -1417,7 +1940,7 @@
       } catch (err) {
         console.error(err);
         container.innerHTML = `
-          <div style="background:#1e2937; border:1px solid #334155; padding:14px; border-radius:10px; font-size:13px;">
+          <div style="background:var(--color-muted); border:1px solid var(--color-border); padding:14px; border-radius:10px; font-size:13px;">
             <strong>PayPal checkout is temporarily unavailable.</strong><br>
             This is often caused by missing/incorrect PayPal credentials in the hosting platform. Owner: check /api/config and Vercel env vars.
           </div>
@@ -1429,7 +1952,7 @@
       container.innerHTML = '';
 
       if (!window.paypal) {
-        container.innerHTML = '<div style="color:#f87171;">PayPal SDK failed to load.</div>';
+        container.innerHTML = '<div style="color:#EF4444;">PayPal SDK failed to load.</div>';
         return;
       }
 
@@ -1441,7 +1964,6 @@
           label: 'pay'
         },
         createOrder: async () => {
-          // Call our server to create the order (uses secret on server)
           try {
             const res = await fetch('/api/create-order', {
               method: 'POST',
@@ -1463,7 +1985,6 @@
             if (!res.ok || !data.id) {
               console.error('Create order API error:', data);
               let userMsg = data.error || 'Server error during order creation.';
-              // Make the exact reported errors crystal clear + actionable
               const raw = (data.details || data.error || '').toString().toLowerCase();
               if (raw.includes('client authentication') || raw.includes('invalid_client') || raw.includes('authentication failed')) {
                 userMsg = 'PayPal LIVE authentication failed. The Client ID/Secret in Vercel are invalid, mismatched, or still set to Sandbox values. Switch your PayPal app to LIVE, copy fresh LIVE credentials, set PAYPAL_MODE=live in Vercel (all 3 envs), then redeploy. See GO-LIVE-INSTRUCTIONS.md.';
@@ -1472,7 +1993,6 @@
               } else if (data.error && data.error.toLowerCase().includes('failed to create')) {
                 userMsg = data.error + (data.details ? ' — ' + JSON.stringify(data.details).slice(0,120) : '');
               }
-              // Extra visibility: also fetch what /api/config sees right now (public ID only)
               try {
                 const cfg = await fetch('/api/config').then(r => r.json()).catch(() => ({}));
                 if (cfg && cfg.clientId) {
@@ -1488,7 +2008,6 @@
             return data.id;
           } catch (err) {
             console.error('Create order fetch error:', err);
-            // Already showed a good toast above in most cases; this is the network/throw path
             if (!/failed to create order/i.test(err.message || '')) {
               showToast('Failed to contact payment server: ' + (err.message || 'Network error. Check your connection and try again.'));
             }
@@ -1496,7 +2015,6 @@
           }
         },
         onApprove: async (data) => {
-          // Call our server to capture the order (verifies payment server-side)
           const captureRes = await fetch('/api/capture-order', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1512,7 +2030,6 @@
             return;
           }
 
-          // Payment verified by our server!
           hideDownloadModal();
           showPurchaseSuccess({ id: captureData.transactionId || data.orderID });
         },
@@ -1536,26 +2053,25 @@
 
       detailsEl.innerHTML = `
         <div style="margin-bottom:12px;">
-          <strong style="color:#e2e8f0;">${license.track.title}</strong><br>
-          <span style="color:#64748b;">${license.name}</span>
+          <strong style="color:var(--color-foreground);">${escapeHtml(license.track.title)}</strong><br>
+          <span style="color:var(--color-muted-foreground);">${escapeHtml(license.name)}</span>
         </div>
         <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
           <span>Amount paid</span>
           <strong>$${license.price.toFixed(2)}</strong>
         </div>
-        <div style="margin-top:8px; font-size:12px; color:#94a3b8;">
-          ${license.description}
+        <div style="margin-top:8px; font-size:12px; color:var(--color-muted-foreground);">
+          ${escapeHtml(license.description)}
         </div>
-        <div style="margin-top:10px; padding-top:10px; border-top:1px solid #1f2937; font-size:11px; color:#64748b;">
+        <div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--color-border); font-size:11px; color:var(--color-muted-foreground);">
           <strong>License granted:</strong> Non-exclusive • Perpetual • Worldwide<br>
           You may use the track as described in the tier above. Resale or redistribution of the raw audio file is not permitted.
         </div>
-        <div style="font-size:11px; color:#64748b; margin-top:12px;">
-          PayPal Transaction: ${paypalDetails.id || 'Completed'}
+        <div style="font-size:11px; color:var(--color-muted-foreground); margin-top:12px;">
+          PayPal Transaction: ${escapeHtml(paypalDetails.id || 'Completed')}
         </div>
       `;
 
-      // Store for download button
       window.lastPurchasedTrack = license.track;
       window.lastPurchasedLicense = license;
 
@@ -1585,7 +2101,6 @@
 
       } catch (err) {
         console.error('Forced download failed:', err);
-        // Fallback: open in new tab
         window.open(track.audio, '_blank');
         alert('Your browser blocked the automatic download.\n\nThe file was opened in a new tab.\nRight-click the player → "Save audio as..." to download it.');
       }
@@ -1594,14 +2109,12 @@
     function hideDownloadModal() {
       document.getElementById('download-modal').style.display = 'none';
       document.getElementById('paypal-container').innerHTML = '';
-      // Clear any previous purchase data when starting a new license flow
       window.lastPurchasedTrack = null;
       window.lastPurchasedLicense = null;
     }
 
     function hideSuccessModal() {
       document.getElementById('success-modal').style.display = 'none';
-      // Clear purchase data so the download link can't be reused later
       window.lastPurchasedTrack = null;
       window.lastPurchasedLicense = null;
     }
@@ -1611,6 +2124,7 @@
       const c = document.getElementById('toast-container');
       const t = document.createElement('div');
       t.className = 'toast';
+      t.setAttribute('role', 'status');
       t.textContent = msg;
       c.appendChild(t);
       setTimeout(() => t.remove(), 3400);
@@ -1619,17 +2133,21 @@
     // ==================== INIT ====================
     function init() {
       document.getElementById('sort-select').value = 'popular';
+      setPlayerPlaying(false);
       loadTracks();
 
-      // Keyboard shortcut
       document.addEventListener('keydown', e => {
         if (e.key === '/' && document.activeElement.tagName === 'BODY') {
           e.preventDefault();
           document.getElementById('main-search').focus();
         }
+        if (e.key === 'Escape') {
+          hideDownloadModal();
+          hideSuccessModal();
+        }
       });
 
-      console.log('%c[Aether] Ready. Tracks loaded from tracks.json', 'color:#64748b');
+      console.log('%c[Aether] Ready. Tracks loaded from tracks.json', 'color:#94A3B8');
     }
 
     window.onload = init;
