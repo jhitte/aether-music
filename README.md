@@ -29,11 +29,9 @@ Inside your `aether-music` bucket, create this structure:
 ```
 aether-music/
 ├── audio/
-│   ├── angela_open_up_your_heart.mp3
-│   └── she_believed_in_me.mp3
+│   └── track_filename.mp3
 └── covers/
-    ├── angela_open_up_your_heart.jpg
-    └── she_believed_in_me.jpg
+    └── track_filename.jpg
 ```
 
 **Upload your real files here.**
@@ -44,40 +42,34 @@ aether-music/
 
 ### 1. Update `tracks.json`
 
-All `audio` and `cover` fields should use your R2 public URL. Here are the current real tracks in your catalog:
+All `audio` and `cover` fields should use your R2 public URL. The catalog is currently empty while new material is written:
+
+```json
+{
+  "tracks": []
+}
+```
+
+When tracks are added, each entry should look like this:
 
 ```json
 {
   "id": 1,
-  "title": "Angela (Open Up Your Heart)",
-  "artist": "Jeffrey Hitte",
-  "duration": "4:12",
-  "bpm": 72,
-  "genre": "Blues",
-  "subgenres": ["Slow Blues", "Soul Blues"],
-  "mood": ["Emotional", "Longing", "Heartfelt", "Pleading"],
+  "title": "Track Title",
+  "artist": "Artist Name",
+  "duration": "3:30",
+  "bpm": 90,
+  "genre": "Genre",
+  "subgenres": ["Subgenre"],
+  "mood": ["Mood"],
   "price": 0.99,
-  "audio": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/audio/angela_open_up_your_heart.mp3",
-  "cover": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/covers/angela_open_up_your_heart.jpg",
-  "aiGenerated": true
-},
-{
-  "id": 2,
-  "title": "She Believed in Me",
-  "artist": "Jeffrey Hitte",
-  "duration": "4:45",
-  "bpm": 68,
-  "genre": "Country",
-  "subgenres": ["Contemporary Country", "Power Ballad"],
-  "mood": ["Heartfelt", "Emotional", "Uplifting", "Redemptive", "Powerful"],
-  "price": 0.99,
-  "audio": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/audio/she_believed_in_me.mp3",
-  "cover": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/covers/she_believed_in_me.jpg",
+  "audio": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/audio/track_filename.mp3",
+  "cover": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/covers/track_filename.jpg",
   "aiGenerated": true
 }
 ```
 
-The `tracks.json` in this project is kept in sync with your current R2 uploads.
+The `tracks.json` in this project is kept in sync with the current catalog.
 
 ### 2. Add New Tracks
 

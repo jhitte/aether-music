@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aether • Premium AI Music</title>
   <meta name="description" content="Premium AI-generated music with instant commercial licenses. Preview tracks and license them in seconds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1B4B'/%3E%3Cpath d='M12 22V8l14-2v14' fill='none' stroke='%2322C55E' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%2322C55E'/%3E%3Ccircle cx='23' cy='20' r='3' fill='%2322C55E'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -677,6 +678,46 @@
       color: var(--color-muted-foreground);
     }
 
+    .empty-state-soon {
+      padding: 72px 28px;
+      border-style: solid;
+      background:
+        radial-gradient(420px 180px at 50% 0%, rgba(34, 197, 94, 0.12), transparent 70%),
+        var(--color-card);
+    }
+
+    .empty-state-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--color-accent);
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.12);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 10px;
+      color: var(--color-foreground);
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .empty-state p {
+      margin: 0 auto;
+      max-width: 420px;
+      line-height: 1.65;
+    }
+
+    .filter-empty {
+      margin: 0;
+      font-size: 13px;
+      color: var(--color-muted-foreground);
+    }
+
     /* Global Player */
     .global-player {
       position: fixed;
@@ -1078,7 +1119,7 @@
         <a class="btn-ghost" href="#licenses">See license options</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><strong id="hero-track-count">13</strong><span>Catalog tracks</span></div>
+        <div class="hero-stat"><strong id="hero-track-count">0</strong><span>Catalog tracks</span></div>
         <div class="hero-stat"><strong>90s</strong><span>Free previews</span></div>
         <div class="hero-stat"><strong>$1.50</strong><span>Licenses from</span></div>
       </div>
@@ -1143,8 +1184,8 @@
     <div class="container">
       <div class="section-head">
         <p class="section-kicker">Catalog</p>
-        <h2>Browse the current collection</h2>
-        <p>Search by title or mood, then preview or license any track from its card.</p>
+        <h2 id="catalog-heading">New music coming soon</h2>
+        <p id="catalog-copy">The current collection is being rewritten. New original tracks will appear here when they are ready.</p>
       </div>
 
       <div class="main-layout">
@@ -1254,8 +1295,8 @@
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>Find a track and license it today</h2>
-          <p>Preview the catalog, then complete checkout when a cue fits the cut.</p>
+          <h2>New music coming soon</h2>
+          <p>The catalog is being rewritten. License options will be ready when the next tracks arrive.</p>
         </div>
         <button type="button" class="btn-primary" onclick="browseTracks()">Browse tracks</button>
       </div>
@@ -1542,6 +1583,17 @@
         document.getElementById('results-count').textContent = formatTrackCount(allTracks.length);
         const heroCount = document.getElementById('hero-track-count');
         if (heroCount) heroCount.textContent = String(allTracks.length);
+        const catalogHeading = document.getElementById('catalog-heading');
+        const catalogCopy = document.getElementById('catalog-copy');
+        if (catalogHeading && catalogCopy) {
+          if (allTracks.length) {
+            catalogHeading.textContent = 'Browse the current collection';
+            catalogCopy.textContent = 'Search by title or mood, then preview or license any track from its card.';
+          } else {
+            catalogHeading.textContent = 'New music coming soon';
+            catalogCopy.textContent = 'The current collection is being rewritten. New original tracks will appear here when they are ready.';
+          }
+        }
       } catch (e) {
         console.error("Failed to load tracks.json", e);
         document.getElementById('results-count').textContent = "Failed to load tracks";
@@ -1592,17 +1644,21 @@
       const moods = [...moodSet].sort();
 
       const genreEl = document.getElementById('filter-genres');
-      genreEl.innerHTML = genres.map(g => `
+      genreEl.innerHTML = genres.length
+        ? genres.map(g => `
         <label class="filter-option">
           <input type="checkbox" value="${escapeHtml(g)}" onchange="applyFilters()">
           <span>${escapeHtml(g)}</span>
         </label>
-      `).join('');
+      `).join('')
+        : '<p class="filter-empty">No genres yet</p>';
 
       const moodEl = document.getElementById('filter-moods');
-      moodEl.innerHTML = moods.map(m => `
+      moodEl.innerHTML = moods.length
+        ? moods.map(m => `
         <button type="button" onclick="toggleMoodFilter(this)" class="mood-chip">${escapeHtml(m)}</button>
-      `).join('');
+      `).join('')
+        : '<p class="filter-empty">No moods yet</p>';
     }
 
     function toggleMoodFilter(el) {
@@ -1660,7 +1716,22 @@
       grid.innerHTML = '';
 
       if (!filteredTracks.length) {
-        grid.innerHTML = `<div class="empty-state">No tracks match those filters. Clear search, genre, or mood to see the full catalog.</div>`;
+        if (!allTracks.length) {
+          grid.innerHTML = `
+            <div class="empty-state empty-state-soon">
+              <div class="empty-state-icon" aria-hidden="true">
+                <svg class="icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <h3>New music coming soon</h3>
+              <p>The catalog is empty while a new collection is written. Check back for original tracks to preview and license.</p>
+            </div>`;
+        } else {
+          grid.innerHTML = `<div class="empty-state">No tracks match those filters. Clear search, genre, or mood to see the full catalog.</div>`;
+        }
         return;
       }
 
