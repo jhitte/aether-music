@@ -2,12 +2,6 @@
 add-track.html
 README.md
 
-# Old local assets (media is on R2 now)
-assets/
-*.png
-*.jpg
-hero.jpg
-
 # Screenshots and notes
 Screenshot*.png
 aether*.png

@@ -1,7 +1,12 @@
-# Local assets and screenshots (media lives on R2)
-assets/
+# Local screenshots
 *.png
-*.jpg
+
+# Keep catalog media in assets/
+!assets/
+!assets/audio/
+!assets/covers/
+!assets/audio/*.mp3
+!assets/covers/*.jpg
 
 # Keep these (they are needed)
 !vercel.json

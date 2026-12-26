@@ -1119,7 +1119,7 @@
         <a class="btn-ghost" href="#licenses">See license options</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><strong id="hero-track-count">0</strong><span>Catalog tracks</span></div>
+        <div class="hero-stat"><strong id="hero-track-count">9</strong><span>Catalog tracks</span></div>
         <div class="hero-stat"><strong>90s</strong><span>Free previews</span></div>
         <div class="hero-stat"><strong>$1.50</strong><span>Licenses from</span></div>
       </div>
@@ -1184,8 +1184,8 @@
     <div class="container">
       <div class="section-head">
         <p class="section-kicker">Catalog</p>
-        <h2 id="catalog-heading">New music coming soon</h2>
-        <p id="catalog-copy">The current collection is being rewritten. New original tracks will appear here when they are ready.</p>
+        <h2 id="catalog-heading">Browse the 9-track collection</h2>
+        <p id="catalog-copy">Search by title or mood, then preview or license any of the 9 tracks from its card.</p>
       </div>
 
       <div class="main-layout">
@@ -1295,8 +1295,8 @@
     <div class="container">
       <div class="cta-band">
         <div>
-          <h2>New music coming soon</h2>
-          <p>The catalog is being rewritten. License options will be ready when the next tracks arrive.</p>
+          <h2 id="cta-heading">Find a track and license it today</h2>
+          <p id="cta-copy">Preview the 9-track collection, then complete checkout when a cue fits the cut.</p>
         </div>
         <button type="button" class="btn-primary" onclick="browseTracks()">Browse tracks</button>
       </div>
@@ -1390,7 +1390,7 @@
       <div class="success-actions">
         <button type="button" class="btn-primary" onclick="downloadPurchasedTrack()">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"></path><path d="m8 11 4 4 4-4"></path><path d="M5 21h14"></path></svg>
-          Download MP3
+          Download track
         </button>
         <button type="button" class="btn-ghost" onclick="hideSuccessModal()">Close</button>
       </div>
@@ -1411,7 +1411,6 @@
     let currentAudio = null;
     let currentTrackId = null;
     let favorites = new Set();
-
     const PREVIEW_SECONDS = 90; // Preview length in seconds (1.5 minutes)
 
     const ICON_PLAY = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
@@ -1585,13 +1584,30 @@
         if (heroCount) heroCount.textContent = String(allTracks.length);
         const catalogHeading = document.getElementById('catalog-heading');
         const catalogCopy = document.getElementById('catalog-copy');
+        const ctaHeading = document.getElementById('cta-heading');
+        const ctaCopy = document.getElementById('cta-copy');
         if (catalogHeading && catalogCopy) {
           if (allTracks.length) {
-            catalogHeading.textContent = 'Browse the current collection';
-            catalogCopy.textContent = 'Search by title or mood, then preview or license any track from its card.';
+            catalogHeading.textContent = allTracks.length === 9
+              ? 'Browse the 9-track collection'
+              : 'Browse the current collection';
+            catalogCopy.textContent = allTracks.length === 9
+              ? 'Search by title or mood, then preview or license any of the 9 tracks from its card.'
+              : 'Search by title or mood, then preview or license any track from its card.';
           } else {
             catalogHeading.textContent = 'New music coming soon';
             catalogCopy.textContent = 'The current collection is being rewritten. New original tracks will appear here when they are ready.';
+          }
+        }
+        if (ctaHeading && ctaCopy) {
+          if (allTracks.length) {
+            ctaHeading.textContent = 'Find a track and license it today';
+            ctaCopy.textContent = allTracks.length === 9
+              ? 'Preview the 9-track collection, then complete checkout when a cue fits the cut.'
+              : 'Preview the catalog, then complete checkout when a cue fits the cut.';
+          } else {
+            ctaHeading.textContent = 'New music coming soon';
+            ctaCopy.textContent = 'The catalog is being rewritten. License options will be ready when the next tracks arrive.';
           }
         }
       } catch (e) {
@@ -1762,7 +1778,7 @@
 
             <div class="card-meta">
               <span class="tag">${escapeHtml(track.genre)}</span>
-              <span class="bpm">${track.bpm} BPM</span>
+              ${track.bpm ? `<span class="bpm">${track.bpm} BPM</span>` : ''}
             </div>
 
             ${subgenreLabel ? `<div class="card-moods">${escapeHtml(subgenreLabel)}</div>` : ''}
@@ -1777,6 +1793,15 @@
         `;
         grid.appendChild(card);
       });
+    }
+
+    function audioExtensionFromUrl(url) {
+      try {
+        const path = new URL(url, window.location.href).pathname;
+        const match = path.match(/\.([a-z0-9]+)$/i);
+        if (match) return match[1].toLowerCase();
+      } catch (e) {}
+      return 'mp3';
     }
 
     // ==================== PLAYER ====================
@@ -1827,7 +1852,7 @@
         setPlayerPlaying(false);
       };
       currentAudio.onerror = () => {
-        showToast("Audio failed to load (404 or CORS issue). Upload the MP3s to R2.");
+        showToast("Audio failed to load. The preview file could not be played.");
         setPlayerPlaying(false);
       };
 
@@ -2153,7 +2178,8 @@
       if (!window.lastPurchasedTrack) return;
 
       const track = window.lastPurchasedTrack;
-      const safeFilename = track.title.replace(/[^a-z0-9]/gi, '_') + '.mp3';
+      const extension = audioExtensionFromUrl(track.audio);
+      const safeFilename = track.title.replace(/[^a-z0-9]/gi, '_') + '.' + extension;
 
       try {
         const response = await fetch(track.audio);

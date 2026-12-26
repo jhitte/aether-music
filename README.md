@@ -42,29 +42,21 @@ aether-music/
 
 ### 1. Update `tracks.json`
 
-All `audio` and `cover` fields should use your R2 public URL. The catalog is currently empty while new material is written:
-
-```json
-{
-  "tracks": []
-}
-```
-
-When tracks are added, each entry should look like this:
+The catalog currently lists 9 Jeffrey Hitte tracks. Audio and cover files live in the repo under `assets/`. Each entry follows this schema:
 
 ```json
 {
   "id": 1,
-  "title": "Track Title",
-  "artist": "Artist Name",
-  "duration": "3:30",
-  "bpm": 90,
-  "genre": "Genre",
-  "subgenres": ["Subgenre"],
-  "mood": ["Mood"],
+  "title": "Home Alone This Christmas",
+  "artist": "Jeffrey Hitte",
+  "duration": "2:26",
+  "bpm": 126,
+  "genre": "Pop",
+  "subgenres": ["Christmas Pop", "Wall of Sound"],
+  "mood": ["Holiday", "Energetic", "Emotional"],
   "price": 0.99,
-  "audio": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/audio/track_filename.mp3",
-  "cover": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/covers/track_filename.jpg",
+  "audio": "assets/audio/home_alone_this_christmas.mp3",
+  "cover": "assets/covers/home_alone_this_christmas.jpg",
   "aiGenerated": true
 }
 ```

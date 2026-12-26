@@ -1,3 +1,230 @@
 {
-  "tracks": []
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Home Alone This Christmas",
+      "artist": "Jeffrey Hitte",
+      "duration": "2:26",
+      "bpm": 126,
+      "genre": "Pop",
+      "subgenres": [
+        "Christmas Pop",
+        "Wall of Sound"
+      ],
+      "mood": [
+        "Holiday",
+        "Energetic",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/home_alone_this_christmas.mp3",
+      "cover": "assets/covers/home_alone_this_christmas.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 2,
+      "title": "12 Days Till Christmas",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:29",
+      "bpm": 80,
+      "genre": "Country",
+      "subgenres": [
+        "Country Soul",
+        "Countrypolitan",
+        "Ballad"
+      ],
+      "mood": [
+        "Melancholy",
+        "Longing",
+        "Tender"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/12_days_till_christmas.mp3",
+      "cover": "assets/covers/12_days_till_christmas.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 3,
+      "title": "She Said",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:13",
+      "bpm": 72,
+      "genre": "Country",
+      "subgenres": [
+        "Love Song",
+        "Power Ballad"
+      ],
+      "mood": [
+        "Heartfelt",
+        "Emotional",
+        "Romantic"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/she_said.mp3",
+      "cover": "assets/covers/she_said.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 4,
+      "title": "I Can't Get Enough of You",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:07",
+      "bpm": 80,
+      "genre": "Country",
+      "subgenres": [
+        "Country Soul",
+        "Countrypolitan",
+        "Ballad"
+      ],
+      "mood": [
+        "Romantic",
+        "Longing",
+        "Melancholy"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/i_can_t_get_enough_of_you.mp3",
+      "cover": "assets/covers/i_can_t_get_enough_of_you.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 5,
+      "title": "Censorship Moderation",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:01",
+      "bpm": 96,
+      "genre": "Blues",
+      "subgenres": [
+        "Texas Blues",
+        "Blues Rock"
+      ],
+      "mood": [
+        "Heartache",
+        "Late Night",
+        "Swagger"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/censorship_moderation.mp3",
+      "cover": "assets/covers/censorship_moderation.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 6,
+      "title": "$3.99 Meal Deal",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:17",
+      "bpm": 94,
+      "genre": "Soul",
+      "subgenres": [
+        "R&B",
+        "Memphis Soul"
+      ],
+      "mood": [
+        "Heartache",
+        "Urgent",
+        "Late Night"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/3_99_meal_deal.mp3",
+      "cover": "assets/covers/3_99_meal_deal.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 7,
+      "title": "My Sweet Angel",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:07",
+      "bpm": 84,
+      "genre": "Rock",
+      "subgenres": [
+        "Southern Rock",
+        "Country Rock"
+      ],
+      "mood": [
+        "Yearning",
+        "Laid Back",
+        "Heartfelt"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/my_sweet_angel.mp3",
+      "cover": "assets/covers/my_sweet_angel.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 8,
+      "title": "Mountains of Tennessee",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:59",
+      "bpm": 76,
+      "genre": "Metal",
+      "subgenres": [
+        "Heavy Metal",
+        "Love Ballad"
+      ],
+      "mood": [
+        "Romantic",
+        "Powerful",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/mountains_of_tennessee.mp3",
+      "cover": "assets/covers/mountains_of_tennessee.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 9,
+      "title": "I’m Already Hers",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:10",
+      "bpm": 78,
+      "genre": "Rock",
+      "subgenres": [
+        "Romantic Ballad",
+        "Guitar Solo"
+      ],
+      "mood": [
+        "Romantic",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "assets/audio/im_already_hers.mp3",
+      "cover": "assets/covers/im_already_hers.jpg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    }
+  ]
 }
