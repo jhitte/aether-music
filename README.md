@@ -42,34 +42,26 @@ aether-music/
 
 ### 1. Update `tracks.json`
 
-All `audio` and `cover` fields should use your R2 public URL. The catalog is currently empty while new material is written:
-
-```json
-{
-  "tracks": []
-}
-```
-
-When tracks are added, each entry should look like this:
+The catalog currently lists 10 published Jeffrey Hitte tracks from Suno. Each entry follows this schema:
 
 ```json
 {
   "id": 1,
-  "title": "Track Title",
-  "artist": "Artist Name",
-  "duration": "3:30",
-  "bpm": 90,
-  "genre": "Genre",
-  "subgenres": ["Subgenre"],
-  "mood": ["Mood"],
+  "title": "Home Alone This Christmas",
+  "artist": "Jeffrey Hitte",
+  "duration": "2:26",
+  "bpm": 126,
+  "genre": "Pop",
+  "subgenres": ["Christmas Pop", "Wall of Sound"],
+  "mood": ["Holiday", "Energetic", "Emotional"],
   "price": 0.99,
-  "audio": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/audio/track_filename.mp3",
-  "cover": "https://pub-d36e4f8ccd12409cb5f92373630441e1.r2.dev/covers/track_filename.jpg",
+  "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e757269-fffe-4bd8-a2a5-7240d74d389a.m4a",
+  "cover": "https://cdn2.suno.ai/5e757269-fffe-4bd8-a2a5-7240d74d389a_4e76368b.jpeg?width=720",
   "aiGenerated": true
 }
 ```
 
-The `tracks.json` in this project is kept in sync with the current catalog.
+The `tracks.json` in this project is kept in sync with the current catalog. Suno `.m4a` preview URLs are encrypted at rest; the site decrypts them in the player before the 90-second preview starts.
 
 ### 2. Add New Tracks
 

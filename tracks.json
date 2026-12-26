@@ -1,3 +1,256 @@
 {
-  "tracks": []
+  "tracks": [
+    {
+      "id": 1,
+      "title": "Home Alone This Christmas",
+      "artist": "Jeffrey Hitte",
+      "duration": "2:26",
+      "bpm": 126,
+      "genre": "Pop",
+      "subgenres": [
+        "Christmas Pop",
+        "Wall of Sound"
+      ],
+      "mood": [
+        "Holiday",
+        "Energetic",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e757269-fffe-4bd8-a2a5-7240d74d389a.m4a",
+      "cover": "https://cdn2.suno.ai/5e757269-fffe-4bd8-a2a5-7240d74d389a_4e76368b.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 2,
+      "title": "12 Days Till Christmas",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:29",
+      "bpm": 80,
+      "genre": "Country",
+      "subgenres": [
+        "Country Soul",
+        "Countrypolitan",
+        "Ballad"
+      ],
+      "mood": [
+        "Melancholy",
+        "Longing",
+        "Tender"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e54cab2-1650-45b3-a977-6931da8b8d93.m4a",
+      "cover": "https://cdn2.suno.ai/image_large_5e54cab2-1650-45b3-a977-6931da8b8d93.jpeg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 3,
+      "title": "She Said",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:13",
+      "bpm": 72,
+      "genre": "Country",
+      "subgenres": [
+        "Love Song",
+        "Power Ballad"
+      ],
+      "mood": [
+        "Heartfelt",
+        "Emotional",
+        "Romantic"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7894f6df-d8e9-4bd4-9e34-64cc397b5988.m4a",
+      "cover": "https://cdn2.suno.ai/video_upload_3f2f857b-f31e-407f-b2f7-762f766ab84e_video_upload_3f2f857b-f31e-407f-b2f7-762f766ab84e_cover_snapshot_0s_1796523458_image.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 4,
+      "title": "I Can't Get Enough of You",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:07",
+      "bpm": 80,
+      "genre": "Country",
+      "subgenres": [
+        "Country Soul",
+        "Countrypolitan",
+        "Ballad"
+      ],
+      "mood": [
+        "Romantic",
+        "Longing",
+        "Melancholy"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/d0bf2e67-6af7-4b35-b3b4-19b9b714ca03.m4a",
+      "cover": "https://cdn2.suno.ai/image_large_d0bf2e67-6af7-4b35-b3b4-19b9b714ca03.jpeg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 5,
+      "title": "Censorship Moderation",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:01",
+      "bpm": 96,
+      "genre": "Blues",
+      "subgenres": [
+        "Texas Blues",
+        "Blues Rock"
+      ],
+      "mood": [
+        "Heartache",
+        "Late Night",
+        "Swagger"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/b49d928d-b14b-41fd-8879-3c6f086ff44c.m4a",
+      "cover": "https://cdn2.suno.ai/image_large_b49d928d-b14b-41fd-8879-3c6f086ff44c.jpeg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 6,
+      "title": "$3.99 Meal Deal",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:17",
+      "bpm": 94,
+      "genre": "Soul",
+      "subgenres": [
+        "R&B",
+        "Memphis Soul"
+      ],
+      "mood": [
+        "Heartache",
+        "Urgent",
+        "Late Night"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ad36ae63-727d-4732-90ec-dadee011c70d.m4a",
+      "cover": "https://cdn2.suno.ai/video_upload_a67a77a8-5503-42e5-ba12-d45931408c5a_video_upload_a67a77a8-5503-42e5-ba12-d45931408c5a_cover_snapshot_0s_1793293202_image.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 7,
+      "title": "My Sweet Angel",
+      "artist": "Jeffrey Hitte",
+      "duration": "4:07",
+      "bpm": 84,
+      "genre": "Rock",
+      "subgenres": [
+        "Southern Rock",
+        "Country Rock"
+      ],
+      "mood": [
+        "Yearning",
+        "Laid Back",
+        "Heartfelt"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5845993a-e482-44e0-a393-70ea7ccfe6cf.m4a",
+      "cover": "https://cdn2.suno.ai/d6303d09-b1c4-462d-a60d-db77bd79bee7.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 8,
+      "title": "Always On My Mind",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:49",
+      "bpm": 82,
+      "genre": "Rock",
+      "subgenres": [
+        "Southern Rock",
+        "Country Rock"
+      ],
+      "mood": [
+        "Heartfelt",
+        "Yearning",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/1eda21c5-a4de-44ca-85ca-bb48840726da.m4a",
+      "cover": "https://cdn2.suno.ai/video_upload_3c6924a0-f701-48e8-a580-defc3821c7f9_video_upload_3c6924a0-f701-48e8-a580-defc3821c7f9_cover_snapshot_0s_1789025416_image.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 9,
+      "title": "Mountains of Tennessee",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:59",
+      "bpm": 76,
+      "genre": "Metal",
+      "subgenres": [
+        "Heavy Metal",
+        "Love Ballad"
+      ],
+      "mood": [
+        "Romantic",
+        "Powerful",
+        "Emotional"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3a4416d6-9d52-470e-9558-9f1ea0840696.m4a",
+      "cover": "https://cdn2.suno.ai/image_large_3a4416d6-9d52-470e-9558-9f1ea0840696.jpeg",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    },
+    {
+      "id": 10,
+      "title": "Christmas for One",
+      "artist": "Jeffrey Hitte",
+      "duration": "3:12",
+      "bpm": 74,
+      "genre": "Pop",
+      "subgenres": [
+        "Dark Pop",
+        "Holiday Electropop"
+      ],
+      "mood": [
+        "Intimate",
+        "Tender",
+        "Holiday"
+      ],
+      "price": 0.99,
+      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/4d5b51e9-5d23-4066-b3ad-ded22ebec61d.m4a",
+      "cover": "https://cdn2.suno.ai/video_upload_92820617-6ae5-442c-8f1c-8090707a3e41_video_upload_92820617-6ae5-442c-8f1c-8090707a3e41_cover_snapshot_0s_1798151721_image.jpeg?width=720",
+      "plays": 0,
+      "downloads": 0,
+      "isNew": true,
+      "aiGenerated": true,
+      "created": "2026-12-26"
+    }
+  ]
 }
