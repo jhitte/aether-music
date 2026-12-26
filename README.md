@@ -42,7 +42,7 @@ aether-music/
 
 ### 1. Update `tracks.json`
 
-The catalog currently lists 10 published Jeffrey Hitte tracks from Suno. Each entry follows this schema:
+The catalog currently lists 9 Jeffrey Hitte tracks. Audio and cover files live in the repo under `assets/`. Each entry follows this schema:
 
 ```json
 {
@@ -55,13 +55,13 @@ The catalog currently lists 10 published Jeffrey Hitte tracks from Suno. Each en
   "subgenres": ["Christmas Pop", "Wall of Sound"],
   "mood": ["Holiday", "Energetic", "Emotional"],
   "price": 0.99,
-  "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e757269-fffe-4bd8-a2a5-7240d74d389a.m4a",
-  "cover": "https://cdn2.suno.ai/5e757269-fffe-4bd8-a2a5-7240d74d389a_4e76368b.jpeg?width=720",
+  "audio": "assets/audio/home_alone_this_christmas.mp3",
+  "cover": "assets/covers/home_alone_this_christmas.jpg",
   "aiGenerated": true
 }
 ```
 
-The `tracks.json` in this project is kept in sync with the current catalog. Suno `.m4a` preview URLs are encrypted at rest; the site decrypts them in the player before the 90-second preview starts.
+The `tracks.json` in this project is kept in sync with the current catalog.
 
 ### 2. Add New Tracks
 

@@ -1119,7 +1119,7 @@
         <a class="btn-ghost" href="#licenses">See license options</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><strong id="hero-track-count">10</strong><span>Catalog tracks</span></div>
+        <div class="hero-stat"><strong id="hero-track-count">9</strong><span>Catalog tracks</span></div>
         <div class="hero-stat"><strong>90s</strong><span>Free previews</span></div>
         <div class="hero-stat"><strong>$1.50</strong><span>Licenses from</span></div>
       </div>
@@ -1184,8 +1184,8 @@
     <div class="container">
       <div class="section-head">
         <p class="section-kicker">Catalog</p>
-        <h2 id="catalog-heading">Browse the 10-track collection</h2>
-        <p id="catalog-copy">Search by title or mood, then preview or license any of the 10 tracks from its card.</p>
+        <h2 id="catalog-heading">Browse the 9-track collection</h2>
+        <p id="catalog-copy">Search by title or mood, then preview or license any of the 9 tracks from its card.</p>
       </div>
 
       <div class="main-layout">
@@ -1296,7 +1296,7 @@
       <div class="cta-band">
         <div>
           <h2 id="cta-heading">Find a track and license it today</h2>
-          <p id="cta-copy">Preview the 10-track collection, then complete checkout when a cue fits the cut.</p>
+          <p id="cta-copy">Preview the 9-track collection, then complete checkout when a cue fits the cut.</p>
         </div>
         <button type="button" class="btn-primary" onclick="browseTracks()">Browse tracks</button>
       </div>
@@ -1411,10 +1411,6 @@
     let currentAudio = null;
     let currentTrackId = null;
     let favorites = new Set();
-    let playRequestId = 0;
-    const decryptedAudioCache = new Map();
-    const SUNO_CLIP_RE = /d2lwuy8qc234o3\.cloudfront\.net\/1\/clip\/([0-9a-f-]{36})\.m4a/i;
-
     const PREVIEW_SECONDS = 90; // Preview length in seconds (1.5 minutes)
 
     const ICON_PLAY = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>';
@@ -1592,11 +1588,11 @@
         const ctaCopy = document.getElementById('cta-copy');
         if (catalogHeading && catalogCopy) {
           if (allTracks.length) {
-            catalogHeading.textContent = allTracks.length === 10
-              ? 'Browse the 10-track collection'
+            catalogHeading.textContent = allTracks.length === 9
+              ? 'Browse the 9-track collection'
               : 'Browse the current collection';
-            catalogCopy.textContent = allTracks.length === 10
-              ? 'Search by title or mood, then preview or license any of the 10 tracks from its card.'
+            catalogCopy.textContent = allTracks.length === 9
+              ? 'Search by title or mood, then preview or license any of the 9 tracks from its card.'
               : 'Search by title or mood, then preview or license any track from its card.';
           } else {
             catalogHeading.textContent = 'New music coming soon';
@@ -1606,8 +1602,8 @@
         if (ctaHeading && ctaCopy) {
           if (allTracks.length) {
             ctaHeading.textContent = 'Find a track and license it today';
-            ctaCopy.textContent = allTracks.length === 10
-              ? 'Preview the 10-track collection, then complete checkout when a cue fits the cut.'
+            ctaCopy.textContent = allTracks.length === 9
+              ? 'Preview the 9-track collection, then complete checkout when a cue fits the cut.'
               : 'Preview the catalog, then complete checkout when a cue fits the cut.';
           } else {
             ctaHeading.textContent = 'New music coming soon';
@@ -1799,11 +1795,6 @@
       });
     }
 
-    function sunoClipIdFromUrl(url) {
-      const match = String(url || '').match(SUNO_CLIP_RE);
-      return match ? match[1] : null;
-    }
-
     function audioExtensionFromUrl(url) {
       try {
         const path = new URL(url, window.location.href).pathname;
@@ -1813,76 +1804,11 @@
       return 'mp3';
     }
 
-    function base64ToBytes(value) {
-      const binary = atob(value);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes;
-    }
-
-    async function unwrapSunoSecret(gcmKey, wrappedB64, clipId) {
-      const bytes = base64ToBytes(wrappedB64);
-      if (bytes.length < 28) throw new Error('Suno playback key is incomplete');
-      const nonce = bytes.slice(0, 12);
-      const ciphertext = bytes.slice(12);
-      const plain = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv: nonce, additionalData: new TextEncoder().encode(clipId) },
-        gcmKey,
-        ciphertext
-      );
-      return new Uint8Array(plain);
-    }
-
-    async function fetchSunoRights(clipId) {
-      const payload = {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content_params: { content_id: clipId, content_type: 'clip' } })
-      };
-
-      try {
-        const direct = await fetch('https://studio-api-prod.suno.com/api/mango/rights', payload);
-        if (direct.ok) return direct.json();
-      } catch (e) {}
-
-      const proxied = await fetch(`/api/suno-rights?id=${encodeURIComponent(clipId)}`, payload);
-      if (!proxied.ok) throw new Error('Failed to load Suno playback rights');
-      return proxied.json();
-    }
-
-    async function resolvePlayableAudioUrl(url) {
-      const clipId = sunoClipIdFromUrl(url);
-      if (!clipId) return url;
-      if (decryptedAudioCache.has(clipId)) return decryptedAudioCache.get(clipId);
-
-      const rights = await fetchSunoRights(clipId);
-      const userKey = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rights.glt));
-      const gcmKey = await crypto.subtle.importKey('raw', userKey, { name: 'AES-GCM' }, false, ['decrypt']);
-      const key = await unwrapSunoSecret(gcmKey, rights.key, clipId);
-      const iv = await unwrapSunoSecret(gcmKey, rights.iv, clipId);
-
-      const audioRes = await fetch(url);
-      if (!audioRes.ok) throw new Error('Failed to load encrypted audio');
-      const encrypted = await audioRes.arrayBuffer();
-
-      const ctrKey = await crypto.subtle.importKey('raw', key, { name: 'AES-CTR' }, false, ['decrypt']);
-      const decrypted = await crypto.subtle.decrypt(
-        { name: 'AES-CTR', counter: iv, length: 128 },
-        ctrKey,
-        encrypted
-      );
-
-      const blobUrl = URL.createObjectURL(new Blob([decrypted], { type: 'audio/mp4' }));
-      decryptedAudioCache.set(clipId, blobUrl);
-      return blobUrl;
-    }
-
     // ==================== PLAYER ====================
-    async function playTrack(id) {
+    function playTrack(id) {
       const track = allTracks.find(t => t.id === id);
       if (!track) return;
 
-      const requestId = ++playRequestId;
       const player = document.getElementById('global-player');
       player.style.display = 'block';
       document.body.classList.add('player-open');
@@ -1909,20 +1835,7 @@
       if (currentAudio) currentAudio.pause();
 
       currentTrackId = id;
-
-      let playableUrl;
-      try {
-        playableUrl = await resolvePlayableAudioUrl(track.audio);
-      } catch (err) {
-        console.error(err);
-        showToast("Audio failed to load. The preview could not be prepared.");
-        setPlayerPlaying(false);
-        return;
-      }
-
-      if (requestId !== playRequestId) return;
-
-      currentAudio = new Audio(playableUrl);
+      currentAudio = new Audio(track.audio);
       currentAudio.volume = parseInt(document.getElementById('player-volume').value) / 100;
 
       currentAudio.ontimeupdate = () => {
@@ -2269,8 +2182,7 @@
       const safeFilename = track.title.replace(/[^a-z0-9]/gi, '_') + '.' + extension;
 
       try {
-        const playableUrl = await resolvePlayableAudioUrl(track.audio);
-        const response = await fetch(playableUrl);
+        const response = await fetch(track.audio);
         if (!response.ok) throw new Error('Network response was not ok');
 
         const blob = await response.blob();

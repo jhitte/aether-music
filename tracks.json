@@ -17,8 +17,8 @@
         "Emotional"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e757269-fffe-4bd8-a2a5-7240d74d389a.m4a",
-      "cover": "https://cdn2.suno.ai/5e757269-fffe-4bd8-a2a5-7240d74d389a_4e76368b.jpeg?width=720",
+      "audio": "assets/audio/home_alone_this_christmas.mp3",
+      "cover": "assets/covers/home_alone_this_christmas.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -43,8 +43,8 @@
         "Tender"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5e54cab2-1650-45b3-a977-6931da8b8d93.m4a",
-      "cover": "https://cdn2.suno.ai/image_large_5e54cab2-1650-45b3-a977-6931da8b8d93.jpeg",
+      "audio": "assets/audio/12_days_till_christmas.mp3",
+      "cover": "assets/covers/12_days_till_christmas.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -68,8 +68,8 @@
         "Romantic"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/7894f6df-d8e9-4bd4-9e34-64cc397b5988.m4a",
-      "cover": "https://cdn2.suno.ai/video_upload_3f2f857b-f31e-407f-b2f7-762f766ab84e_video_upload_3f2f857b-f31e-407f-b2f7-762f766ab84e_cover_snapshot_0s_1796523458_image.jpeg?width=720",
+      "audio": "assets/audio/she_said.mp3",
+      "cover": "assets/covers/she_said.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -94,8 +94,8 @@
         "Melancholy"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/d0bf2e67-6af7-4b35-b3b4-19b9b714ca03.m4a",
-      "cover": "https://cdn2.suno.ai/image_large_d0bf2e67-6af7-4b35-b3b4-19b9b714ca03.jpeg",
+      "audio": "assets/audio/i_can_t_get_enough_of_you.mp3",
+      "cover": "assets/covers/i_can_t_get_enough_of_you.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -119,8 +119,8 @@
         "Swagger"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/b49d928d-b14b-41fd-8879-3c6f086ff44c.m4a",
-      "cover": "https://cdn2.suno.ai/image_large_b49d928d-b14b-41fd-8879-3c6f086ff44c.jpeg",
+      "audio": "assets/audio/censorship_moderation.mp3",
+      "cover": "assets/covers/censorship_moderation.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -144,8 +144,8 @@
         "Late Night"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ad36ae63-727d-4732-90ec-dadee011c70d.m4a",
-      "cover": "https://cdn2.suno.ai/video_upload_a67a77a8-5503-42e5-ba12-d45931408c5a_video_upload_a67a77a8-5503-42e5-ba12-d45931408c5a_cover_snapshot_0s_1793293202_image.jpeg?width=720",
+      "audio": "assets/audio/3_99_meal_deal.mp3",
+      "cover": "assets/covers/3_99_meal_deal.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -169,8 +169,8 @@
         "Heartfelt"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5845993a-e482-44e0-a393-70ea7ccfe6cf.m4a",
-      "cover": "https://cdn2.suno.ai/d6303d09-b1c4-462d-a60d-db77bd79bee7.jpeg?width=720",
+      "audio": "assets/audio/my_sweet_angel.mp3",
+      "cover": "assets/covers/my_sweet_angel.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -179,31 +179,6 @@
     },
     {
       "id": 8,
-      "title": "Always On My Mind",
-      "artist": "Jeffrey Hitte",
-      "duration": "3:49",
-      "bpm": 82,
-      "genre": "Rock",
-      "subgenres": [
-        "Southern Rock",
-        "Country Rock"
-      ],
-      "mood": [
-        "Heartfelt",
-        "Yearning",
-        "Emotional"
-      ],
-      "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/1eda21c5-a4de-44ca-85ca-bb48840726da.m4a",
-      "cover": "https://cdn2.suno.ai/video_upload_3c6924a0-f701-48e8-a580-defc3821c7f9_video_upload_3c6924a0-f701-48e8-a580-defc3821c7f9_cover_snapshot_0s_1789025416_image.jpeg?width=720",
-      "plays": 0,
-      "downloads": 0,
-      "isNew": true,
-      "aiGenerated": true,
-      "created": "2026-12-26"
-    },
-    {
-      "id": 9,
       "title": "Mountains of Tennessee",
       "artist": "Jeffrey Hitte",
       "duration": "3:59",
@@ -219,8 +194,8 @@
         "Emotional"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/3a4416d6-9d52-470e-9558-9f1ea0840696.m4a",
-      "cover": "https://cdn2.suno.ai/image_large_3a4416d6-9d52-470e-9558-9f1ea0840696.jpeg",
+      "audio": "assets/audio/mountains_of_tennessee.mp3",
+      "cover": "assets/covers/mountains_of_tennessee.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
@@ -228,24 +203,23 @@
       "created": "2026-12-26"
     },
     {
-      "id": 10,
-      "title": "Christmas for One",
+      "id": 9,
+      "title": "I’m Already Hers",
       "artist": "Jeffrey Hitte",
-      "duration": "3:12",
-      "bpm": 74,
-      "genre": "Pop",
+      "duration": "4:10",
+      "bpm": 78,
+      "genre": "Rock",
       "subgenres": [
-        "Dark Pop",
-        "Holiday Electropop"
+        "Romantic Ballad",
+        "Guitar Solo"
       ],
       "mood": [
-        "Intimate",
-        "Tender",
-        "Holiday"
+        "Romantic",
+        "Emotional"
       ],
       "price": 0.99,
-      "audio": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/4d5b51e9-5d23-4066-b3ad-ded22ebec61d.m4a",
-      "cover": "https://cdn2.suno.ai/video_upload_92820617-6ae5-442c-8f1c-8090707a3e41_video_upload_92820617-6ae5-442c-8f1c-8090707a3e41_cover_snapshot_0s_1798151721_image.jpeg?width=720",
+      "audio": "assets/audio/im_already_hers.mp3",
+      "cover": "assets/covers/im_already_hers.jpg",
       "plays": 0,
       "downloads": 0,
       "isNew": true,
